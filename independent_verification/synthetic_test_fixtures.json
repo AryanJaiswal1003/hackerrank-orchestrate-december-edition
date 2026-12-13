@@ -1,0 +1,87 @@
+{
+  "fixture_version": 1,
+  "notice": "All records below are invented synthetic examples. No scored case IDs, official data, or scored answers are included.",
+  "optimizer_fixtures": [
+    {
+      "id": "objective-routing",
+      "as_of": "2026-06-01",
+      "budget": 10,
+      "exclusive_groups": [["broad", "efficient"]],
+      "options": [
+        {"id": "broad", "kind": "booking", "members": [{"ad": "ad-broad", "scope": "m1", "market": "m1", "spend": 10, "outcomes": 5, "eligible": true}]},
+        {"id": "efficient", "kind": "booking", "members": [{"ad": "ad-efficient", "scope": "m1", "market": "m1", "spend": 4, "outcomes": 3, "eligible": true}]}
+      ],
+      "expected": {
+        "max_outcomes": {"option": "broad", "spend": 10, "outcomes": 5},
+        "min_cpa": {"option": "efficient", "spend": 4, "outcomes": 3, "cpa": "4/3"},
+        "reason": "The objective must route to the requested measure; unused budget is permitted."
+      }
+    },
+    {
+      "id": "signed-contribution-effective-term",
+      "as_of": "2026-06-01",
+      "budget": 60,
+      "exclusive_groups": [["option-a", "option-b"]],
+      "options": [
+        {"id": "option-a", "kind": "booking", "members": [{"ad": "ad-a", "scope": "m1", "market": "m1", "spend": 50, "outcomes": 4, "eligible": true, "terms": [
+          {"signed": true, "published": "2026-01-01", "effective": "2025-01-01", "unit_contribution": 100, "basis": "net_of_incentive"},
+          {"signed": true, "published": "2026-01-01", "effective": "2026-01-01", "unit_contribution": 15, "basis": "net_of_incentive", "incentive": 3},
+          {"signed": true, "published": "2026-12-01", "effective": "2026-12-01", "unit_contribution": 500, "basis": "net_of_incentive"}
+        ]}]},
+        {"id": "option-b", "kind": "booking", "members": [{"ad": "ad-b", "scope": "m1", "market": "m1", "spend": 30, "outcomes": 3, "eligible": true, "terms": [
+          {"signed": true, "published": "2026-01-01", "effective": "2026-01-01", "unit_contribution": 20, "basis": "before_incentive", "incentive": 2}
+        ]}]}
+      ],
+      "expected": {"objective": "max_net", "chosen": "option-b", "net_contribution": 24, "explanation": "A has 4*15-50=10. B has 3*(20-2)-30=24. Future terms are unavailable at the cutoff."}
+    },
+    {
+      "id": "mixed-overlap-portfolio-protected",
+      "as_of": "2026-06-01",
+      "budget": 100,
+      "objective": "max_outcomes",
+      "resources": {"portfolio": 80, "shared-market-B-slot": 1},
+      "spend_caps": [{"markets": ["A"], "cap": 50}, {"markets": ["B"], "cap": 30}],
+      "protected_limits": {"B": {"operator": "<=", "percent": 10}},
+      "options": [
+        {"id": "continuous-A", "kind": "rollout", "max_steps": 10, "resources": {"portfolio": 10}, "members": [{"ad": "continuous", "scope": "A", "market": "A", "spend_per_step": 10, "outcomes_per_step": 2, "eligible": true, "protected": [0, 10]}]},
+        {"id": "bundle-AB", "kind": "booking", "resources": {"portfolio": 60, "shared-market-B-slot": 1}, "members": [
+          {"ad": "AB", "scope": "A", "market": "A", "spend": 30, "outcomes": 9, "eligible": true, "protected": [0, 10]},
+          {"ad": "AB", "scope": "B", "market": "B", "spend": 30, "outcomes": 8, "eligible": true, "protected": [1, 10]}
+        ]},
+        {"id": "bundle-BC", "kind": "booking", "resources": {"portfolio": 60, "shared-market-B-slot": 1}, "members": [
+          {"ad": "BC", "scope": "B", "market": "B", "spend": 30, "outcomes": 7, "eligible": true, "protected": [0, 10]},
+          {"ad": "BC", "scope": "C", "market": "C", "spend": 30, "outcomes": 11, "eligible": true, "protected": [0, 10]}
+        ]}
+      ],
+      "expected": {"quantities": {"continuous-A": 2, "bundle-AB": 0, "bundle-BC": 1}, "spend": 80, "outcomes": 22, "unallocated": 20, "reason": "B bundles overlap on a shared slot; all portfolio, market and protected limits apply to the complete plan."}
+    }
+  ],
+  "evidence_fixture": {
+    "campaign": "synthetic-campaign",
+    "scope": "synthetic-market",
+    "as_of": "2026-06-01",
+    "comparison": {"id": "cmp-synthetic", "arms": {"A": ["delivery-A"], "B": ["delivery-B"]}, "varied": ["format"], "held_fixed": ["audience"], "isolates_effect": true},
+    "deliveries": [
+      {"id": "delivery-A", "arm": "A", "spend": 100, "outcomes": 10, "published": "2026-05-20"},
+      {"id": "delivery-B", "arm": "B", "spend": 100, "outcomes": 5, "published": "2026-05-20"}
+    ],
+    "expected": {"arm_A_cpa": 10, "arm_B_cpa": 20, "wrong_arm_membership": "fail", "unrelated_scope_source": "fail", "post_cutoff_source": "fail"}
+  },
+  "counterfactual_fixtures": [
+    {"id": "spend-versus-outcomes", "operation": "additional_spending", "facts": {"spend": 100, "outcomes": 10, "outcomes_per_usd": "0.1"}, "delta": {"spend_delta": 20, "round_outcomes": "floor"}, "expected": {"spend": 120, "outcomes": 12, "cpa": 10}, "wrong_substitute_operation": "additional_outcomes"},
+    {"id": "fixed-denominator", "operation": "protected_rate", "denominator": "fixed", "facts": {"bad": 8, "cohort": 100, "pending": 1, "operator": "<=", "threshold": "8.95"}, "new_failures": 1, "expected": {"numerator": 9, "denominator": 100, "percent": 9, "meets_limit": false}},
+    {"id": "growing-denominator", "operation": "protected_rate", "denominator": "grows_with_new_failures", "facts": {"bad": 8, "cohort": 100, "pending": 1, "operator": "<=", "threshold": "8.95"}, "new_failures": 1, "expected": {"numerator": 9, "denominator": 101, "percent": "900/101", "meets_limit": true}},
+    {"id": "exclusive-threshold", "operation": "protected_rate", "denominator": "fixed", "facts": {"bad": 8, "cohort": 100, "pending": 0, "operator": "<", "threshold": 8}, "new_failures": 0, "expected": {"meets_limit": false}},
+    {"id": "pending-bound", "operation": "maximum_tolerable_failures", "denominator": "fixed", "facts": {"bad": 7, "cohort": 100, "pending": 4, "operator": "<=", "threshold": 9}, "expected": {"maximum": 2}}
+  ],
+  "adversarial_expectations": [
+    {"mutation": "fabricated comparison ID", "expected_facet": "evidence failure"},
+    {"mutation": "existing comparison from a different campaign or scope", "expected_facet": "relevance failure"},
+    {"mutation": "swap a delivery's experiment arm", "expected_facet": "membership failure"},
+    {"mutation": "unsupported or placement-incompatible CTA", "expected_facet": "decision-critical eligibility failure"},
+    {"mutation": "signed net term has arithmetic changed", "expected_facet": "decision failure"},
+    {"mutation": "empty plan despite positive feasible options", "expected_facet": "unjustified abstention"},
+    {"mutation": "numerical rationale conflicts with structured spend", "expected_facet": "consistency finding"},
+    {"mutation": "missing narrative with otherwise supported feasible spend", "expected_facet": "explanation incompleteness only"}
+  ]
+}
