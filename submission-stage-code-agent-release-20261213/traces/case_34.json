@@ -1,0 +1,96 @@
+{
+  "case_id": "case_34",
+  "model": "gpt-4o-mini",
+  "contract": {
+    "allocation_mode": "analysis_only",
+    "allow_partial_allocation": false,
+    "maximum_selected_options": null,
+    "positive_net_value_required": false,
+    "projection_method": null,
+    "rounding_method": null,
+    "obligations": [
+      {
+        "obligation_id": "obligation_1",
+        "obligation_type": "analyze_comparison",
+        "description": "Compare CTA clicks per 100 playbacks at the start of the current opening and the later pickup-time selector.",
+        "source_text": "Compare CTA clicks per 100 playbacks at the start of the current opening and the later pickup-time selector.",
+        "dependencies": [],
+        "evidence_required": [],
+        "required": true,
+        "status": "pending"
+      },
+      {
+        "obligation_id": "obligation_2",
+        "obligation_type": "propose_experiment",
+        "description": "Recommend a single opening edit for a future test, give its timestamp, and state how you would evaluate the result once fulfilled orders and uninstalls settle.",
+        "source_text": "Recommend a single opening edit for a future test, give its timestamp, and state how you would evaluate the result once fulfilled orders and uninstalls settle.",
+        "dependencies": [],
+        "evidence_required": [],
+        "required": true,
+        "status": "pending"
+      },
+      {
+        "obligation_id": "obligation_3",
+        "obligation_type": "analyze_comparison",
+        "description": "Judge the edit on fulfilled first paid orders from new customers who installed after clicking the ad.",
+        "source_text": "Judge the edit on fulfilled first paid orders from new customers who installed after clicking the ad.",
+        "dependencies": [],
+        "evidence_required": [],
+        "required": true,
+        "status": "pending"
+      }
+    ],
+    "unresolved": []
+  },
+  "gaps": [
+    "Provide a timestamp for the recommended opening edit. | give its timestamp"
+  ],
+  "done": [
+    "creative",
+    "experiment",
+    "solve",
+    "evaluate"
+  ],
+  "calls": [
+    {
+      "purpose": "interpret",
+      "prompt_tokens": 1472,
+      "completion_tokens": 232
+    },
+    {
+      "purpose": "completeness",
+      "prompt_tokens": 421,
+      "completion_tokens": 54
+    },
+    {
+      "purpose": "interpret",
+      "prompt_tokens": 1507,
+      "completion_tokens": 307
+    },
+    {
+      "purpose": "completeness",
+      "prompt_tokens": 472,
+      "completion_tokens": 30
+    }
+  ],
+  "notes": [
+    "analysis_only"
+  ],
+  "verification": {
+    "passed": true,
+    "failures": []
+  },
+  "creative": [
+    {
+      "ad_id": "ad_13",
+      "path": "scheduled-pickup-1094349916323568.mp4",
+      "sha256": "08d02f11cb52ac9dce6da9fce9ba23812b932fb6633b96cbd634d91009188d23",
+      "modality": "video",
+      "timestamp_seconds": 3.0,
+      "description": "In this frame, a person is holding a smartphone in one hand, while their other hand is visible, possibly resting on the phone or holding keys. The individual appears to be outdoors, with a blurred background suggesting a park or open space. \n\nThe readable text on the screen says: \"Order ahead in the app.\" At the top, there is a logo or label that reads \"STARBUCKS' REWARDS,\" and there is a note indicating \"[FUNKY MUSIC]\" at the top right."
+    }
+  ],
+  "comparisons": [],
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 0
+}

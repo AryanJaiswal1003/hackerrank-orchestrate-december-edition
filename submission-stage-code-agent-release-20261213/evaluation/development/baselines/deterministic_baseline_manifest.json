@@ -1,0 +1,17 @@
+{
+  "artifact": "output.deterministic.baseline.csv",
+  "execution_command": "python code/main.py --requests dataset/marketing_requests.csv --out output.csv",
+  "execution_mode": "deterministic planner only; no model or LangGraph agent calls",
+  "application_commit": "44cc3a7",
+  "requests": 500,
+  "structural_failures": 0,
+  "file_size_bytes": 935916,
+  "sha256": "3C3A727EBCEACE522817E31C959C72F0E60DEBE91A7952BCCE1AF11055FD78CE",
+  "preflight": {
+    "header": "PASS",
+    "request_coverage": "PASS: 500 unique request IDs",
+    "json_cells": "PASS",
+    "credential_scan": "not applicable to CSV"
+  },
+  "final_agent_generated_output": false
+}

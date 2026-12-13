@@ -1,0 +1,84 @@
+{
+  "cases": 37,
+  "overall": {
+    "PARTIAL": 23,
+    "PASS": 14
+  },
+  "semantic": {
+    "PARTIAL": 20,
+    "PASS": 17
+  },
+  "creative": {
+    "FAIL": 7,
+    "NOT_APPLICABLE": 30
+  },
+  "comparison": {
+    "PASS": 6,
+    "NOT_APPLICABLE": 30,
+    "FAIL": 1
+  },
+  "allocation_pass": 37,
+  "metrics_pass": 37,
+  "structural_failures": {},
+  "obligation_status": {
+    "verified": 84,
+    "unresolved": 21
+  },
+  "obligation_types": {
+    "compute_metric": 27,
+    "analyze_comparison": 14,
+    "explain_uncertainty": 7,
+    "propose_experiment": 6,
+    "unresolved_gap": 16,
+    "verify_eligibility": 8,
+    "allocate_budget": 14,
+    "inspect_creative": 4,
+    "retrieve_evidence": 7,
+    "run_counterfactual": 2
+  },
+  "failure_reasons": {
+    "rationale lacks an evidence-backed uncertainty condition": 7,
+    "rationale does not state the comparison implication": 8,
+    "completed experiment lacks recorded comparison ID": 3,
+    "counterfactual calculation is missing": 2,
+    "required completed_experiment output is absent": 1
+  },
+  "unique_affected_cases": 19,
+  "unresolved_cases": [
+    "case_01",
+    "case_02",
+    "case_04",
+    "case_06",
+    "case_08",
+    "case_10",
+    "case_13",
+    "case_14",
+    "case_15",
+    "case_19",
+    "case_20",
+    "case_23",
+    "case_24",
+    "case_27",
+    "case_28",
+    "case_29",
+    "case_31",
+    "case_32",
+    "case_637"
+  ],
+  "unresolved_obligation_count": 21,
+  "category_case_counts": {
+    "explanation": 7,
+    "comparison": 11,
+    "proposed_experiment": 0,
+    "creative": 0
+  },
+  "category_overlaps": {
+    "explanation_and_comparison": 0,
+    "explanation_and_proposed": 0,
+    "comparison_and_proposed": 0,
+    "all_three": 0
+  },
+  "repair_attempted_cases": 7,
+  "repair_passed_cases": 0,
+  "repair_rate": 0.0
+}

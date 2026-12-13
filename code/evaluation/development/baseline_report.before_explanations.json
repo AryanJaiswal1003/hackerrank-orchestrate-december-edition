@@ -1,0 +1,11 @@
+{
+  "cases": 37,
+  "overall": {"PASS": 18, "PARTIAL": 19, "FAIL": 0, "UNKNOWN": 0, "ERROR": 0},
+  "allocation_pass": 37,
+  "metrics_pass": 37,
+  "creative": {"PASS": 7, "NOT_APPLICABLE": 30, "FAIL": 0},
+  "comparison": {"PASS": 7, "NOT_APPLICABLE": 30, "FAIL": 0},
+  "compiled_mode": {"continuous": 36, "analysis_only": 1, "exclusive_block": 0},
+  "critical_allocation_failures": 0,
+  "before": {"allocation_pass": 17, "overall_pass": 3, "overall_fail": 20, "overall_partial": 14}
+}

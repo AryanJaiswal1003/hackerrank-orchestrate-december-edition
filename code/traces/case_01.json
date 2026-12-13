@@ -1,0 +1,111 @@
+{
+  "case_id": "case_01",
+  "model": "gpt-4o-mini",
+  "contract": {
+    "allocation_mode": "continuous",
+    "allow_partial_allocation": true,
+    "maximum_selected_options": null,
+    "positive_net_value_required": true,
+    "projection_method": null,
+    "rounding_method": null,
+    "obligations": [
+      {
+        "obligation_id": "obligation_1",
+        "obligation_type": "analyze_comparison",
+        "description": "Analyze the completed Boston comparison to inform the allocation of the budget.",
+        "source_text": "\"Divide the $180 using the completed Boston comparison\"",
+        "dependencies": [],
+        "evidence_required": [],
+        "required": true,
+        "status": "pending"
+      },
+      {
+        "obligation_id": "obligation_2",
+        "obligation_type": "inspect_creative",
+        "description": "Inspect the Seattle reports visible at cutoff to evaluate the performance of the video and text ad.",
+        "source_text": "\"Seattle has a video and a text ad under review\"",
+        "dependencies": [],
+        "evidence_required": [],
+        "required": true,
+        "status": "pending"
+      },
+      {
+        "obligation_id": "obligation_3",
+        "obligation_type": "explain_uncertainty",
+        "description": "Explain why the pending Seattle text result cannot change today's booking.",
+        "source_text": "\"Explain why the pending Seattle text result cannot change today's booking\"",
+        "dependencies": [],
+        "evidence_required": [],
+        "required": true,
+        "status": "pending"
+      },
+      {
+        "obligation_id": "obligation_4",
+        "obligation_type": "propose_experiment",
+        "description": "Propose a single opening-shot test with a timestamp to measure the effectiveness of the ads.",
+        "source_text": "\"propose a single opening-shot test with a timestamp\"",
+        "dependencies": [],
+        "evidence_required": [],
+        "required": true,
+        "status": "pending"
+      }
+    ],
+    "unresolved": []
+  },
+  "gaps": [],
+  "done": [
+    "retrieve",
+    "creative",
+    "experiment",
+    "solve",
+    "evaluate"
+  ],
+  "calls": [
+    {
+      "purpose": "interpret",
+      "prompt_tokens": 1482,
+      "completion_tokens": 316
+    },
+    {
+      "purpose": "completeness",
+      "prompt_tokens": 427,
+      "completion_tokens": 9
+    }
+  ],
+  "notes": [
+    "continuous"
+  ],
+  "verification": {
+    "passed": true,
+    "failures": []
+  },
+  "creative": [
+    {
+      "ad_id": "ad_13",
+      "path": "scheduled-pickup-1094349916323568.mp4",
+      "sha256": "08d02f11cb52ac9dce6da9fce9ba23812b932fb6633b96cbd634d91009188d23",
+      "modality": "video",
+      "timestamp_seconds": 3.0,
+      "description": "In this frame, a person is holding a smartphone in one hand, while their other hand is visible, possibly resting on the phone or holding keys. The individual appears to be outdoors, with a blurred background suggesting a park or open space. \n\nThe readable text on the screen says: \"Order ahead in the app.\" At the top, there is a logo or label that reads \"STARBUCKS' REWARDS,\" and there is a note indicating \"[FUNKY MUSIC]\" at the top right."
+    },
+    {
+      "ad_id": "ad_13",
+      "path": "scheduled-pickup-1094349916323568.mp4",
+      "sha256": "08d02f11cb52ac9dce6da9fce9ba23812b932fb6633b96cbd634d91009188d23",
+      "modality": "video",
+      "timestamp_seconds": 3.0,
+      "description": "In this frame, a person is holding a smartphone in one hand, while their other hand is visible, possibly resting on the phone or holding keys. The individual appears to be outdoors, with a blurred background suggesting a park or open space. \n\nThe readable text on the screen says: \"Order ahead in the app.\" At the top, there is a logo or label that reads \"STARBUCKS' REWARDS,\" and there is a note indicating \"[FUNKY MUSIC]\" at the top right."
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_id": "ab-test_01",
+      "arms": [
+        "arm_01",
+        "arm_02"
+      ]
+    }
+  ],
+  "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_110\"},\"allocation_usd\":55},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_29\"},\"allocation_usd\":110}]",
+  "unallocated_budget_usd": 15
+}

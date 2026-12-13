@@ -1,0 +1,15 @@
+{
+  "cases": 37,
+  "overall": {
+    "PARTIAL": 14,
+    "FAIL": 20,
+    "PASS": 3
+  },
+  "allocation_pass": 17,
+  "metrics_pass": 37,
+  "creative_fail": 0,
+  "comparison_fail": 0,
+  "prompt_tokens": 114095,
+  "completion_tokens": 16530,
+  "model_calls": 126
+}

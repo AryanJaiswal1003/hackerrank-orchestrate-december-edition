@@ -1,0 +1,19 @@
+{
+  "fixed_reservation_mode": true,
+  "whole_block_selection": true,
+  "multiple_discrete_candidates": true,
+  "bundle_projection": true,
+  "portfolio_market_limits": true,
+  "signed_terms": true,
+  "whole_outcome_projection": true,
+  "minimum_evidence": true,
+  "creative_eligibility": true,
+  "conditional_experiment": true,
+  "secondary_limit_operator": true,
+  "cost_objective_minimizes_cpa": true,
+  "joint_block_continuous": true,
+  "cta_is_hard_eligibility": true,
+  "signed_contribution_applies": true,
+  "rationale_totals_reconcile": true,
+  "counterfactual_requires_fixed_denominator": true
+}

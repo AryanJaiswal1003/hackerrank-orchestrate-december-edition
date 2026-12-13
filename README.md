@@ -2,7 +2,7 @@
 
 An evidence-grounded marketing decision agent built for HackerRank's December 2026 Orchestrate challenge, **Are the Campaigns Working?** The agent interprets a client request, retrieves campaign evidence available at the decision cutoff, plans an allocation, and checks the resulting decision against structural and semantic obligations.
 
-This is a project by **Aryan Jaiswal**. It is an independent implementation, not an official HackerRank project. The challenge input data, media, generated decisions, development transcripts, credentials, and submission archives are not included in this repository.
+This is a project by **Aryan Jaiswal**. It is an independent implementation, not an official HackerRank project. This private repository includes the local challenge inputs, generated decisions, reports, traces, development history, and release archives where they passed credential screening. Credentials, local credential configuration, caches, and Git internals remain excluded.
 
 ## The problem
 
@@ -67,7 +67,7 @@ independent_verification/  independent synthetic and adversarial checks
    python -m pip install -r code/requirements.txt
    ```
 
-2. Obtain the participant-facing challenge input files from the [official challenge](https://www.hackerrank.com/contests/hackerrank-orchestrate-december26/challenges/are-the-campaigns-working) and place them in `dataset/`, preserving the expected archive layout. These files are intentionally not redistributed here.
+2. The private project checkout includes the participant-facing inputs under `dataset/`. If they are unavailable, obtain them from the [official challenge](https://www.hackerrank.com/contests/hackerrank-orchestrate-december26/challenges/are-the-campaigns-working), preserving the expected archive layout.
 3. Copy `.env.example` to `.env` and set the required provider credentials locally. Never commit the populated `.env` file.
 4. From the repository root, run a single complete-agent request when its input and credentials are available:
 
@@ -90,7 +90,7 @@ python -m pytest -q code/tests
 python -m unittest discover -s independent_verification -t . -v
 ```
 
-Some project tests require the original challenge dataset and its expected paths. The dataset and original execution artifacts are not published here, so the historical full-run results below cannot be independently reproduced from this repository alone.
+Some project tests require the original challenge dataset and its expected paths. Historical artifacts are retained in the private repository; reproducing model-backed results also requires provider credentials and may incur charges. Model responses can differ between runs.
 
 ## Findings and validation
 
@@ -113,4 +113,4 @@ The selected local archive passed 14/14 structural submission-preflight checks. 
 
 ## Data and responsible use
 
-This repository excludes challenge data and generated case-level outputs. Obtain and use the official inputs in accordance with the challenge's terms. Marketing allocation recommendations are experimental and require human review before real spending. No API key is included; configure your own credentials locally.
+This private repository contains challenge data and generated case-level outputs. Use and share the official inputs in accordance with the challenge's terms, and review the repository's contents before changing its visibility. Marketing allocation recommendations are experimental and require human review before real spending. No API key is intentionally included; configure your own credentials locally.

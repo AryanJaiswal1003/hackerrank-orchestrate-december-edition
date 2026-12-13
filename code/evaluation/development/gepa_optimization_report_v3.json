@@ -1,0 +1,25 @@
+{
+  "status": "COMPLETED",
+  "approved_mutable_prompt": "code\\prompts\\controller.md",
+  "dataset": [
+    "constraint",
+    "historical comparison",
+    "proposed experiment"
+  ],
+  "validation": [
+    "preserve allocations",
+    "uncertainty"
+  ],
+  "engine": {
+    "max_metric_calls": 4,
+    "max_candidate_proposals": 1,
+    "parallel": false
+  },
+  "production_prompt_changed": false,
+  "best_score": null,
+  "candidate_changed": false,
+  "candidate_path": "evaluation\\development\\gepa_controller_candidate_v3.md",
+  "accepted": false,
+  "acceptance_reason": "Candidate is not adopted automatically; no scored regression comparison was authorized for a prompt mutation.",
+  "calibration_passed": true
+}

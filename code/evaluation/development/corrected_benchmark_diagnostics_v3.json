@@ -1,0 +1,55 @@
+{
+  "cases": 37,
+  "overall": {
+    "PASS": 37
+  },
+  "semantic": {
+    "PASS": 37
+  },
+  "creative": {
+    "PASS": 7,
+    "NOT_APPLICABLE": 30
+  },
+  "comparison": {
+    "PASS": 7,
+    "NOT_APPLICABLE": 30
+  },
+  "allocation_pass": 37,
+  "metrics_pass": 37,
+  "structural_failures": {},
+  "obligation_status": {
+    "verified": 101,
+    "not_applicable": 5
+  },
+  "obligation_types": {
+    "analyze_comparison": 14,
+    "inspect_creative": 6,
+    "propose_experiment": 7,
+    "unresolved_gap": 15,
+    "verify_eligibility": 8,
+    "compute_metric": 28,
+    "explain_uncertainty": 7,
+    "allocate_budget": 14,
+    "retrieve_evidence": 6,
+    "run_counterfactual": 1
+  },
+  "failure_reasons": {},
+  "unique_affected_cases": 0,
+  "unresolved_cases": [],
+  "unresolved_obligation_count": 0,
+  "category_case_counts": {
+    "explanation": 0,
+    "comparison": 0,
+    "proposed_experiment": 0,
+    "creative": 0
+  },
+  "category_overlaps": {
+    "explanation_and_comparison": 0,
+    "explanation_and_proposed": 0,
+    "comparison_and_proposed": 0,
+    "all_three": 0
+  },
+  "repair_attempted_cases": 17,
+  "repair_passed_cases": 17,
+  "repair_rate": 1.0
+}

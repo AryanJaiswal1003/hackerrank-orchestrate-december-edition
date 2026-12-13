@@ -1,0 +1,344 @@
+{
+  "case_id": "case_127",
+  "model": "gpt-4o-mini",
+  "contract": {
+    "allocation_mode": "analysis_only",
+    "allow_partial_allocation": false,
+    "maximum_selected_options": null,
+    "positive_net_value_required": false,
+    "projection_method": null,
+    "rounding_method": null,
+    "obligations": [
+      {
+        "obligation_id": "obligation_1",
+        "obligation_type": "analyze_comparison",
+        "description": "Compare what the two delivered cuts actually show.",
+        "source_text": "Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve.",
+        "dependencies": [],
+        "evidence_required": [
+          "eligible scopes",
+          "deliveries",
+          "outcomes"
+        ],
+        "required": true,
+        "status": "pending",
+        "requirement_type": null,
+        "supporting_request_text": null,
+        "expected_output_fields": [
+          "comparison_results"
+        ],
+        "calculation_dependencies": [],
+        "verification_conditions": [],
+        "observed_answer": null,
+        "verification_status": "unverified",
+        "failure_diagnostics": [],
+        "targeted_repair_operation": null
+      },
+      {
+        "obligation_id": "obligation_2",
+        "obligation_type": "resolve_financial_terms",
+        "description": "Reconcile the account terms.",
+        "source_text": "Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve.",
+        "dependencies": [],
+        "evidence_required": [
+          "eligible scopes",
+          "deliveries",
+          "outcomes"
+        ],
+        "required": true,
+        "status": "pending",
+        "requirement_type": null,
+        "supporting_request_text": null,
+        "expected_output_fields": [
+          "financial_terms"
+        ],
+        "calculation_dependencies": [],
+        "verification_conditions": [],
+        "observed_answer": null,
+        "verification_status": "unverified",
+        "failure_diagnostics": [],
+        "targeted_repair_operation": null
+      },
+      {
+        "obligation_id": "obligation_3",
+        "obligation_type": "explain_uncertainty",
+        "description": "Explain the historical result and design a useful next test.",
+        "source_text": "Explain the historical result and design a useful next test.",
+        "dependencies": [],
+        "evidence_required": [
+          "eligible scopes",
+          "deliveries",
+          "outcomes"
+        ],
+        "required": true,
+        "status": "pending",
+        "requirement_type": null,
+        "supporting_request_text": null,
+        "expected_output_fields": [
+          "historical_results",
+          "next_test_design"
+        ],
+        "calculation_dependencies": [],
+        "verification_conditions": [],
+        "observed_answer": null,
+        "verification_status": "unverified",
+        "failure_diagnostics": [],
+        "targeted_repair_operation": null
+      },
+      {
+        "obligation_id": "obligation_4",
+        "obligation_type": "propose_experiment",
+        "description": "Propose one follow-up A/B test on the rollout-ready creative.",
+        "source_text": "Propose one follow-up A/B test on the rollout-ready creative.",
+        "dependencies": [],
+        "evidence_required": [
+          "eligible scopes",
+          "deliveries",
+          "outcomes"
+        ],
+        "required": true,
+        "status": "pending",
+        "requirement_type": null,
+        "supporting_request_text": null,
+        "expected_output_fields": [
+          "proposed_test"
+        ],
+        "calculation_dependencies": [],
+        "verification_conditions": [],
+        "observed_answer": null,
+        "verification_status": "unverified",
+        "failure_diagnostics": [],
+        "targeted_repair_operation": null
+      }
+    ],
+    "constraints": [
+      {
+        "constraint_id": "constraint_1",
+        "constraint_type": "current_rollout",
+        "source_text": "Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click.",
+        "entity": "case_127",
+        "value": "1",
+        "applicability": "as_of",
+        "effective_date": null,
+        "uncertainty_status": "confirmed"
+      },
+      {
+        "constraint_id": "constraint_2",
+        "constraint_type": "fixed_booking",
+        "source_text": "Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click.",
+        "entity": "case_127",
+        "value": "1",
+        "applicability": "as_of",
+        "effective_date": null,
+        "uncertainty_status": "confirmed"
+      },
+      {
+        "constraint_id": "constraint_3",
+        "constraint_type": "mutual_exclusion",
+        "source_text": "Report both completed arms and what actually changed.",
+        "entity": "case_127",
+        "value": "1",
+        "applicability": "as_of",
+        "effective_date": null,
+        "uncertainty_status": "confirmed"
+      }
+    ],
+    "unresolved": [],
+    "compiler_notes": []
+  },
+  "gaps": [
+    {
+      "omitted_requirement": "Decide what can go live today and cite the specific timestamp, image detail, or line of copy.",
+      "source_text": "Decide what can go live today and cite the specific timestamp, image detail, or line of copy.",
+      "category": "constraint"
+    }
+  ],
+  "done": [
+    "retrieve",
+    "creative",
+    "experiment",
+    "solve",
+    "evaluate",
+    "repair",
+    "evaluate",
+    "repair",
+    "evaluate"
+  ],
+  "calls": [
+    {
+      "purpose": "interpret",
+      "prompt_tokens": 2174,
+      "completion_tokens": 885,
+      "call_id": "79abf908-283a-4a2e-b278-f871fcc9e40d",
+      "role": "llm",
+      "cache_hit": false,
+      "attempts": [
+        {
+          "attempt_id": "48779cd4-51fa-4013-806c-678bc878e113",
+          "status": "success"
+        }
+      ],
+      "attempt": 1,
+      "status": "success"
+    },
+    {
+      "purpose": "completeness",
+      "prompt_tokens": 614,
+      "completion_tokens": 96,
+      "call_id": "71b97385-432c-49c3-a2db-99876ccf0b33",
+      "role": "eval",
+      "cache_hit": false,
+      "attempts": [
+        {
+          "attempt_id": "abd981c9-7d31-4b38-95ca-3ba47d63def4",
+          "status": "success"
+        }
+      ],
+      "attempt": 1,
+      "status": "success"
+    },
+    {
+      "purpose": "interpret",
+      "prompt_tokens": 2242,
+      "completion_tokens": 771,
+      "call_id": "e54aafe8-4547-4988-b400-6d1fd3288942",
+      "role": "llm",
+      "cache_hit": false,
+      "attempts": [
+        {
+          "attempt_id": "db95a3bd-23dc-4698-8645-47cfe414267f",
+          "status": "success"
+        }
+      ],
+      "attempt": 1,
+      "status": "success"
+    },
+    {
+      "purpose": "completeness",
+      "prompt_tokens": 561,
+      "completion_tokens": 63,
+      "call_id": "2eb96399-0f61-43c3-851e-c6945f980646",
+      "role": "eval",
+      "cache_hit": false,
+      "attempts": [
+        {
+          "attempt_id": "a26cab9a-247a-430b-b022-af2260589db3",
+          "status": "success"
+        }
+      ],
+      "attempt": 1,
+      "status": "success"
+    },
+    {
+      "purpose": "vision",
+      "call_id": "a1a8744b-5cb8-41fa-9651-d3007836eae6",
+      "role": "vision",
+      "status": "cache_hit",
+      "cache_hit": true,
+      "attempt": 0,
+      "attempts": [],
+      "prompt_tokens": null,
+      "completion_tokens": null
+    },
+    {
+      "purpose": "vision",
+      "call_id": "1411ff44-a9fd-4d4f-b95f-410d33bfe437",
+      "role": "vision",
+      "status": "cache_hit",
+      "cache_hit": true,
+      "attempt": 0,
+      "attempts": [],
+      "prompt_tokens": null,
+      "completion_tokens": null
+    },
+    {
+      "purpose": "constraint_validation",
+      "prompt_tokens": 390,
+      "completion_tokens": 52,
+      "call_id": "f139e021-4e92-4a24-a8b5-dd5a91feac69",
+      "role": "eval",
+      "cache_hit": false,
+      "attempts": [
+        {
+          "attempt_id": "e31a080e-73c3-4d2c-a107-80c632e05539",
+          "status": "success"
+        }
+      ],
+      "attempt": 1,
+      "status": "success"
+    },
+    {
+      "purpose": "signed_terms",
+      "prompt_tokens": 417,
+      "completion_tokens": 75,
+      "call_id": "ff32d35a-8a3f-4d59-b9df-932d7ba848bb",
+      "role": "llm",
+      "cache_hit": false,
+      "attempts": [
+        {
+          "attempt_id": "b8df0578-840b-426c-9375-84670880af96",
+          "status": "success"
+        }
+      ],
+      "attempt": 1,
+      "status": "success",
+      "term_count": 2,
+      "validated_terms_count": 0,
+      "term_records": []
+    }
+  ],
+  "notes": [
+    "ad_196|scope_1122: no_remaining_room",
+    "rejected fixed_booking: quote does not state that booking restriction",
+    "rejected mutual_exclusion: quote does not state that booking restriction",
+    "positive budget without a sourced indivisible booking",
+    "rejected model mode analysis_only",
+    "ad_196|scope_1122: source text is not in the retrieved limit",
+    "ad_197|scope_1122: source text is not in the retrieved limit",
+    "rejected fixed_booking: quote does not state that booking restriction",
+    "rejected mutual_exclusion: quote does not state that booking restriction",
+    "positive budget without a sourced indivisible booking",
+    "rejected model mode analysis_only",
+    "continuous"
+  ],
+  "verification": {
+    "passed": true,
+    "failures": []
+  },
+  "creative": [
+    {
+      "ad_id": "ad_196",
+      "path": "bring-your-phone-video-1001434886017838.mp4",
+      "sha256": "ec49adf55a0bb8fd3909f1a644a63b9ef5e7ff88ba9f06535c49ca80f28147a0",
+      "modality": "video",
+      "timestamp_seconds": 2.9,
+      "description": "The frame features a solid blue background with the text \"Same phones. New plan.\" prominently displayed. The words \"Same phones.\" are in a lighter font, while \"New plan.\" is in a bolder, darker font. There are no visible actions or images; the focus is solely on the text."
+    },
+    {
+      "ad_id": "ad_197",
+      "path": "bring-your-phone-video-1001434886017838.mp4",
+      "sha256": "ec49adf55a0bb8fd3909f1a644a63b9ef5e7ff88ba9f06535c49ca80f28147a0",
+      "modality": "video",
+      "timestamp_seconds": 8.6,
+      "description": "In the frame, several hands are reaching out, each holding different smartphones. The background is a bright blue, and the AT&T logo is visible at the top. \n\nReadable text includes:\n\n- \"Learn how to get\"\n- \"AT&T unlimited starting at\"\n- \"$25 mo per line\"\n- \"for 4 lines\"\n- \"AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra. Terms & resets apply.\" \n\nThe overall action suggests a promotional context, highlighting the offer of unlimited plans."
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_id": "ab-test_127",
+      "arms": [
+        "arm_01",
+        "arm_02"
+      ]
+    },
+    {
+      "comparison_id": null,
+      "arms": [
+        "current version",
+        "requested change"
+      ]
+    }
+  ],
+  "allocations_json": "[{\"ad_variant_id\":\"ad_197\",\"scope\":{\"scope_id\":\"scope_1122\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": 0
+}

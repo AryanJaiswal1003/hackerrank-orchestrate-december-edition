@@ -1,0 +1,89 @@
+{
+  "cases": 37,
+  "overall": {
+    "PARTIAL": 27,
+    "PASS": 10
+  },
+  "semantic": {
+    "PARTIAL": 23,
+    "PASS": 14
+  },
+  "creative": {
+    "FAIL": 7,
+    "NOT_APPLICABLE": 30
+  },
+  "comparison": {
+    "PASS": 7,
+    "NOT_APPLICABLE": 30
+  },
+  "allocation_pass": 37,
+  "metrics_pass": 37,
+  "structural_failures": {},
+  "obligation_status": {
+    "verified": 79,
+    "unresolved": 25
+  },
+  "obligation_types": {
+    "compute_metric": 26,
+    "analyze_comparison": 14,
+    "explain_uncertainty": 9,
+    "propose_experiment": 10,
+    "verify_eligibility": 7,
+    "unresolved_gap": 13,
+    "allocate_budget": 13,
+    "inspect_creative": 5,
+    "retrieve_evidence": 6,
+    "run_counterfactual": 1
+  },
+  "failure_reasons": {
+    "rationale lacks an evidence-backed uncertainty condition": 9,
+    "rationale does not state the comparison implication": 8,
+    "completed experiment lacks recorded comparison ID": 4,
+    "time-bound test lacks fits_deadline": 1,
+    "Timestamp for the spending order or delivery details.": 1,
+    "counterfactual calculation is missing": 1,
+    "required completed_experiment output is absent": 1
+  },
+  "unique_affected_cases": 23,
+  "unresolved_cases": [
+    "case_01",
+    "case_02",
+    "case_04",
+    "case_06",
+    "case_08",
+    "case_09",
+    "case_10",
+    "case_13",
+    "case_14",
+    "case_15",
+    "case_16",
+    "case_17",
+    "case_19",
+    "case_20",
+    "case_23",
+    "case_24",
+    "case_26",
+    "case_27",
+    "case_28",
+    "case_29",
+    "case_31",
+    "case_34",
+    "case_637"
+  ],
+  "unresolved_obligation_count": 25,
+  "category_case_counts": {
+    "explanation": 10,
+    "comparison": 13,
+    "proposed_experiment": 1,
+    "creative": 0
+  },
+  "category_overlaps": {
+    "explanation_and_comparison": 1,
+    "explanation_and_proposed": 1,
+    "comparison_and_proposed": 0,
+    "all_three": 0
+  },
+  "repair_attempted_cases": 11,
+  "repair_passed_cases": 0,
+  "repair_rate": 0.0
+}

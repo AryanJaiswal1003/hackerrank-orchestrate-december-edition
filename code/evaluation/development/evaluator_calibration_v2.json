@@ -1,0 +1,39 @@
+{
+  "version": "evaluator-v2",
+  "cases": 6,
+  "false_positives": [],
+  "false_negatives": [],
+  "passed": true,
+  "fixtures": [
+    {
+      "name": "paraphrase",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "question_echo",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "historical_without_experiment",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "fabricated_completed",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "generic_proposed_switch",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "valid_proposed",
+      "expected": true,
+      "actual": true
+    }
+  ]
+}

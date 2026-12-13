@@ -1,0 +1,43 @@
+{
+  "snapshot_id": "agent-release-20261213-v1",
+  "snapshot_kind": "immutable local release snapshot",
+  "source_commit": "44cc3a7",
+  "run_id": "agent-release-20261213",
+  "requests": 500,
+  "completed": 500,
+  "runtime_errors": 0,
+  "verdict_distribution": {
+    "PASS": 387,
+    "PARTIAL": 110,
+    "FAIL": 3
+  },
+  "unresolved_obligation_entries": 135,
+  "provider_attempts": 1907,
+  "estimated_measured_token_cost_usd": "0.797136",
+  "models": {
+    "text": "gpt-4o-mini",
+    "vision": "gpt-4o-mini",
+    "evaluation": "gpt-4o-mini"
+  },
+  "evaluator_version": "evaluator-v2",
+  "execution_command": "python code/main.py --agent-batch dataset/marketing_requests.csv --out output.csv --run-id agent-release-20261213 --workers 3 --input-price-per-million 0.15 --output-price-per-million 0.60 --promote-release",
+  "artifact_hashes_sha256": {
+    "output.csv": "6DAE03F8BCB71E494D2A313E9255B7B953CCAA92922976900071063E2AA93E5D",
+    "code.zip": "2A96B3E05DA3AF3362990B42C770B33B0FC352645A811843C116C8D68E6F9C28",
+    "chat_transcript.zip": "3EAB8B3D6D6B14B72A584296E301186F23AA86C3E5B8BEA4C9EF61719652363C",
+    "evaluation/evaluation.md": "D2576521F975102FE676302C1146F81BB75162E677434C5EBEF1CA42077F4CAD",
+    "evaluation/usage_report.md": "7308DCDE8F4370DC8F8BF4AE4F3BC0F6ACE80931B6BD3504DD40A705DB3DA17B",
+    "run/manifest.json": "6535D1CD0014DB939577DCD3376F06D3CEB5C832193F08E530C59D93A2D0AF0A",
+    "config/.env.example": "C621E77E380DBCFCE92F9A2FAB48CDE5F472800837C30E880E3D12074A28B4C3",
+    "baseline/output.deterministic.baseline.csv": "3C3A727EBCEACE522817E31C959C72F0E60DEBE91A7952BCCE1AF11055FD78CE"
+  },
+  "prompt_hashes_sha256": {
+    "code/prompts/controller.md": "496A8B05C2039E7F1D42D6C5B28D61BE228517ACC37977E4524F7D699AC221F5",
+    "code/prompts/evaluator.md": "7A181B1D948224822291BEDCBC17BCE83D70185C13CE85D10482F8D00B9F60C5"
+  },
+  "evaluator_source_hashes_sha256": {
+    "code/evaluation/full_verdict.py": "A2393572F740F21FCE5B3B61D6C9ED573093B737821425851134535C691E0210",
+    "code/evaluation/obligation_verifier.py": "423DF5A9BE7E0B68C8E1C1AB1CB7DEAA588519E73746D57A3110A2E7991F2922"
+  },
+  "immutability_note": "Files in this snapshot were copied after v1 completion and marked read-only. Do not overwrite; create a new versioned snapshot for v2."
+}

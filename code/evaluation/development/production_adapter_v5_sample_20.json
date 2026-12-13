@@ -1,0 +1,265 @@
+{
+  "cases": 20,
+  "output_consistency": {
+    "PASS": 20
+  },
+  "brief_retrieval": {
+    "PASS": 20
+  },
+  "funded_placements": {
+    "PASS": 20
+  },
+  "reference_optimizer": {
+    "FAIL": 4,
+    "DEFERRED": 12,
+    "PASS": 4
+  },
+  "findings": [
+    {
+      "case_id": "case_01",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "FAIL",
+        "issue": "allocation_suboptimal",
+        "options": 2,
+        "state_space": 6216
+      }
+    },
+    {
+      "case_id": "case_02",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "DEFERRED",
+        "reason": "bounded oracle state space 474552 exceeds 200000"
+      }
+    },
+    {
+      "case_id": "case_03",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 1,
+        "state_space": 74
+      }
+    },
+    {
+      "case_id": "case_04",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "DEFERRED",
+        "reason": "bounded oracle state space 551368 exceeds 200000"
+      }
+    },
+    {
+      "case_id": "case_05",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "DEFERRED",
+        "reason": "bounded oracle state space 580800 exceeds 200000"
+      }
+    },
+    {
+      "case_id": "case_06",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "FAIL",
+        "issue": "allocation_suboptimal",
+        "options": 2,
+        "state_space": 7200
+      }
+    },
+    {
+      "case_id": "case_07",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "DEFERRED",
+        "reason": "bounded oracle state space 344124 exceeds 200000"
+      }
+    },
+    {
+      "case_id": "case_08",
+      "findings": [
+        {
+          "code": "rationale_numeric_review",
+          "severity": "review"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 1,
+        "state_space": 83
+      }
+    },
+    {
+      "case_id": "case_09",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "DEFERRED",
+        "reason": "bounded oracle state space 656667 exceeds 200000"
+      }
+    },
+    {
+      "case_id": "case_10",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "FAIL",
+        "issue": "allocation_suboptimal",
+        "options": 2,
+        "state_space": 8112
+      }
+    },
+    {
+      "case_id": "case_11",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "FAIL",
+        "issue": "allocation_suboptimal",
+        "options": 2,
+        "state_space": 5293
+      }
+    },
+    {
+      "case_id": "case_12",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "DEFERRED",
+        "reason": "bounded oracle state space 519840 exceeds 200000"
+      }
+    },
+    {
+      "case_id": "case_13",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "DEFERRED",
+        "reason": "no confirmed production placements for oracle translation"
+      }
+    },
+    {
+      "case_id": "case_14",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "DEFERRED",
+        "reason": "bounded oracle state space 436100 exceeds 200000"
+      }
+    },
+    {
+      "case_id": "case_15",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 1,
+        "state_space": 71
+      }
+    },
+    {
+      "case_id": "case_16",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "DEFERRED",
+        "reason": "bounded oracle state space 251100 exceeds 200000"
+      }
+    },
+    {
+      "case_id": "case_17",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "DEFERRED",
+        "reason": "bounded oracle state space 362880 exceeds 200000"
+      }
+    },
+    {
+      "case_id": "case_18",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "DEFERRED",
+        "reason": "bounded oracle state space 430629 exceeds 200000"
+      }
+    },
+    {
+      "case_id": "case_19",
+      "findings": [
+        {
+          "code": "rationale_numeric_review",
+          "severity": "review"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 6724
+      }
+    },
+    {
+      "case_id": "case_20",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "DEFERRED",
+        "reason": "bounded oracle state space 534375 exceeds 200000"
+      }
+    }
+  ]
+}

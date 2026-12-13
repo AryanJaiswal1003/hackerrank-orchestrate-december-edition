@@ -1,0 +1,428 @@
+{
+  "agents_references": {
+    "agent-self-improvement": true,
+    "comparison-taxonomy": true,
+    "constraint-compiler": true,
+    "evaluator-calibration": true,
+    "evidence-integrity": true,
+    "experiment-reasoning": true,
+    "failure-diagnosis": true,
+    "independent-evaluator": true,
+    "mathematical-verification": true,
+    "multimodal-grounding": true,
+    "obligation-synthesis": true,
+    "orchestrate-governor": true,
+    "regression-redteam": true,
+    "semantic-contract": true,
+    "submission-integrity": true,
+    "trace-and-cost-integrity": true
+  },
+  "codex_discovery": {
+    "executable_present": true,
+    "expected_paths_present": true,
+    "selector_evidence": "not exposed by this verifier; use /skills or $skill-name in Codex",
+    "status": "PATHS_VERIFIED_SELECTOR_UNVERIFIED"
+  },
+  "conflicts": {},
+  "duplicates": {},
+  "expected_skills": [
+    "orchestrate-governor",
+    "semantic-contract",
+    "constraint-compiler",
+    "evidence-integrity",
+    "mathematical-verification",
+    "multimodal-grounding",
+    "experiment-reasoning",
+    "independent-evaluator",
+    "failure-diagnosis",
+    "agent-self-improvement",
+    "regression-redteam",
+    "submission-integrity",
+    "obligation-synthesis",
+    "comparison-taxonomy",
+    "evaluator-calibration",
+    "trace-and-cost-integrity"
+  ],
+  "filesystem": {
+    "errors": [],
+    "status": "PASS"
+  },
+  "generated_at_utc": "2026-12-12T20:32:50.767919+00:00",
+  "grok_discovery": {
+    "expected_skills_found": [],
+    "reason": "grok CLI is unavailable in this environment",
+    "status": "UNVERIFIED"
+  },
+  "repository_root": "D:/Moved_from_C/Desktop/Orchestrate",
+  "schema_version": 1,
+  "skills": [
+    {
+      "errors": [],
+      "exists": true,
+      "expected_name": "orchestrate-governor",
+      "frontmatter": {
+        "description": "Govern substantive development in the HackerRank Orchestrate repository. Use before architecture, implementation, evaluation, or submission work to preserve the challenge contract, current model policy, user changes, and evidence-based completion.",
+        "name": "orchestrate-governor"
+      },
+      "name": "orchestrate-governor",
+      "path": "D:/Moved_from_C/Desktop/Orchestrate/.agents/skills/orchestrate-governor/SKILL.md",
+      "sections": {
+        "Activation conditions": true,
+        "Completion criteria": true,
+        "Failure handling": true,
+        "Mandatory procedure": true,
+        "Prohibited practices": true,
+        "Purpose": true,
+        "Relevant project source files": true,
+        "Required inputs": true,
+        "Verification commands or evidence requirements": true
+      },
+      "sha256": "afb087eed0bd483b2438773030e873359407b1dc383352bda6a93a75ec799c29"
+    },
+    {
+      "errors": [],
+      "exists": true,
+      "expected_name": "semantic-contract",
+      "frontmatter": {
+        "description": "Extract atomic, independently verifiable obligations and constraints from an Orchestrate request. Use when interpreting question text, building a decision contract, or diagnosing an unsupported allocation classification.",
+        "name": "semantic-contract"
+      },
+      "name": "semantic-contract",
+      "path": "D:/Moved_from_C/Desktop/Orchestrate/.agents/skills/semantic-contract/SKILL.md",
+      "sections": {
+        "Activation conditions": true,
+        "Completion criteria": true,
+        "Failure handling": true,
+        "Mandatory procedure": true,
+        "Prohibited practices": true,
+        "Purpose": true,
+        "Relevant project source files": true,
+        "Required inputs": true,
+        "Verification commands or evidence requirements": true
+      },
+      "sha256": "22b0e3c71fc463d4add80842b6716701dc5101e32629ebe7e7ead6f371035a0c"
+    },
+    {
+      "errors": [],
+      "exists": true,
+      "expected_name": "constraint-compiler",
+      "frontmatter": {
+        "description": "Compile a validated semantic contract into continuous, discrete, mixed, or analysis-only execution. Use when selecting or changing allocation solvers and when a language-model mode label may be unsupported.",
+        "name": "constraint-compiler"
+      },
+      "name": "constraint-compiler",
+      "path": "D:/Moved_from_C/Desktop/Orchestrate/.agents/skills/constraint-compiler/SKILL.md",
+      "sections": {
+        "Activation conditions": true,
+        "Completion criteria": true,
+        "Failure handling": true,
+        "Mandatory procedure": true,
+        "Prohibited practices": true,
+        "Purpose": true,
+        "Relevant project source files": true,
+        "Required inputs": true,
+        "Verification commands or evidence requirements": true
+      },
+      "sha256": "77800d73e6c5b9b559127def31482bfa08c16e1d59c0e7a16376166f23761a74"
+    },
+    {
+      "errors": [],
+      "exists": true,
+      "expected_name": "evidence-integrity",
+      "frontmatter": {
+        "description": "Verify that Orchestrate claims use the correct read-only records, joins, cutoff, scope, and effective terms. Use for retrieval, source citations, temporal reasoning, or evidence audits.",
+        "name": "evidence-integrity"
+      },
+      "name": "evidence-integrity",
+      "path": "D:/Moved_from_C/Desktop/Orchestrate/.agents/skills/evidence-integrity/SKILL.md",
+      "sections": {
+        "Activation conditions": true,
+        "Completion criteria": true,
+        "Failure handling": true,
+        "Mandatory procedure": true,
+        "Prohibited practices": true,
+        "Purpose": true,
+        "Relevant project source files": true,
+        "Required inputs": true,
+        "Verification commands or evidence requirements": true
+      },
+      "sha256": "a7eea3c7f595dbdc71258006866c87bb6eedd7c6a5ac025ed30e05e8068961d9"
+    },
+    {
+      "errors": [],
+      "exists": true,
+      "expected_name": "mathematical-verification",
+      "frontmatter": {
+        "description": "Independently recompute Orchestrate metrics, projections, contributions, and budget reconciliation. Use when changing formulas, reviewing calculations, or validating solver outputs.",
+        "name": "mathematical-verification"
+      },
+      "name": "mathematical-verification",
+      "path": "D:/Moved_from_C/Desktop/Orchestrate/.agents/skills/mathematical-verification/SKILL.md",
+      "sections": {
+        "Activation conditions": true,
+        "Completion criteria": true,
+        "Failure handling": true,
+        "Mandatory procedure": true,
+        "Prohibited practices": true,
+        "Purpose": true,
+        "Relevant project source files": true,
+        "Required inputs": true,
+        "Verification commands or evidence requirements": true
+      },
+      "sha256": "d5400ee189d953a80956e9446681a4dd9075efe928a7943046b174e955d2de71"
+    },
+    {
+      "errors": [],
+      "exists": true,
+      "expected_name": "multimodal-grounding",
+      "frontmatter": {
+        "description": "Ground creative recommendations in the actual image or video asset and relevant performance evidence. Use when a request mentions visual details, audio, copy, timestamps, openings, or creative eligibility.",
+        "name": "multimodal-grounding"
+      },
+      "name": "multimodal-grounding",
+      "path": "D:/Moved_from_C/Desktop/Orchestrate/.agents/skills/multimodal-grounding/SKILL.md",
+      "sections": {
+        "Activation conditions": true,
+        "Completion criteria": true,
+        "Failure handling": true,
+        "Mandatory procedure": true,
+        "Prohibited practices": true,
+        "Purpose": true,
+        "Relevant project source files": true,
+        "Required inputs": true,
+        "Verification commands or evidence requirements": true
+      },
+      "sha256": "026ab8173d22083a8e4c80b0f99da9e13aa2c1f0c175c74c5c0f042a801b68ac"
+    },
+    {
+      "errors": [],
+      "exists": true,
+      "expected_name": "experiment-reasoning",
+      "frontmatter": {
+        "description": "Analyze completed Orchestrate comparisons and design affordable, causal follow-up tests. Use when a request asks what changed, what stayed fixed, arm metrics, a proposed experiment, or a switching rule.",
+        "name": "experiment-reasoning"
+      },
+      "name": "experiment-reasoning",
+      "path": "D:/Moved_from_C/Desktop/Orchestrate/.agents/skills/experiment-reasoning/SKILL.md",
+      "sections": {
+        "Activation conditions": true,
+        "Completion criteria": true,
+        "Failure handling": true,
+        "Mandatory procedure": true,
+        "Prohibited practices": true,
+        "Purpose": true,
+        "Relevant project source files": true,
+        "Required inputs": true,
+        "Verification commands or evidence requirements": true
+      },
+      "sha256": "38450186128ba157a675e1c0f9c07b55a780bd196d406ec3f8a647f7ca34c9fe"
+    },
+    {
+      "errors": [],
+      "exists": true,
+      "expected_name": "independent-evaluator",
+      "frontmatter": {
+        "description": "Independently evaluate an Orchestrate plan from the original request and archive evidence. Use when implementing or reviewing verdicts, semantic checks, temporal checks, or submission quality.",
+        "name": "independent-evaluator"
+      },
+      "name": "independent-evaluator",
+      "path": "D:/Moved_from_C/Desktop/Orchestrate/.agents/skills/independent-evaluator/SKILL.md",
+      "sections": {
+        "Activation conditions": true,
+        "Completion criteria": true,
+        "Failure handling": true,
+        "Mandatory procedure": true,
+        "Prohibited practices": true,
+        "Purpose": true,
+        "Relevant project source files": true,
+        "Required inputs": true,
+        "Verification commands or evidence requirements": true
+      },
+      "sha256": "79a0ca248ecbf19ad9e8bc21c12ba3015eefe7b9a8b6eb2b3f75fbce68bbee0c"
+    },
+    {
+      "errors": [],
+      "exists": true,
+      "expected_name": "failure-diagnosis",
+      "frontmatter": {
+        "description": "Diagnose an Orchestrate failure to its actual layer before changing code. Use when a sample case, evaluator, solver, trace, serialization, or harness run fails.",
+        "name": "failure-diagnosis"
+      },
+      "name": "failure-diagnosis",
+      "path": "D:/Moved_from_C/Desktop/Orchestrate/.agents/skills/failure-diagnosis/SKILL.md",
+      "sections": {
+        "Activation conditions": true,
+        "Completion criteria": true,
+        "Failure handling": true,
+        "Mandatory procedure": true,
+        "Prohibited practices": true,
+        "Purpose": true,
+        "Relevant project source files": true,
+        "Required inputs": true,
+        "Verification commands or evidence requirements": true
+      },
+      "sha256": "f68e59ad165f4c8643ae73e6c0aa469290a33b5596627c284fe97c1ccace0f52"
+    },
+    {
+      "errors": [],
+      "exists": true,
+      "expected_name": "agent-self-improvement",
+      "frontmatter": {
+        "description": "Run evidence-driven policy or prompt improvement only after the Orchestrate evaluator is reliable. Use for GEPA, baselines, validation, holdout protection, or reward-based optimization.",
+        "name": "agent-self-improvement"
+      },
+      "name": "agent-self-improvement",
+      "path": "D:/Moved_from_C/Desktop/Orchestrate/.agents/skills/agent-self-improvement/SKILL.md",
+      "sections": {
+        "Activation conditions": true,
+        "Completion criteria": true,
+        "Failure handling": true,
+        "Mandatory procedure": true,
+        "Prohibited practices": true,
+        "Purpose": true,
+        "Relevant project source files": true,
+        "Required inputs": true,
+        "Verification commands or evidence requirements": true
+      },
+      "sha256": "6b1de08ba1d0d13dd82a36ee558c7a4aa92e320b2b12be5ebb15c5f6b0682325"
+    },
+    {
+      "errors": [],
+      "exists": true,
+      "expected_name": "regression-redteam",
+      "frontmatter": {
+        "description": "Build adversarial, metamorphic, and regression tests for Orchestrate semantics, evidence, allocation, media, comparisons, and limits. Use after a fix or when guarding against benchmark leakage.",
+        "name": "regression-redteam"
+      },
+      "name": "regression-redteam",
+      "path": "D:/Moved_from_C/Desktop/Orchestrate/.agents/skills/regression-redteam/SKILL.md",
+      "sections": {
+        "Activation conditions": true,
+        "Completion criteria": true,
+        "Failure handling": true,
+        "Mandatory procedure": true,
+        "Prohibited practices": true,
+        "Purpose": true,
+        "Relevant project source files": true,
+        "Required inputs": true,
+        "Verification commands or evidence requirements": true
+      },
+      "sha256": "ea8c399fe442b70c5704d451c2b1651aec836e316cbc1a097ef5dc8a8b58acff"
+    },
+    {
+      "errors": [],
+      "exists": true,
+      "expected_name": "submission-integrity",
+      "frontmatter": {
+        "description": "Validate the final Orchestrate submission package and transcript without leaking secrets or manually patching scored outputs. Use for output.csv, evaluation artifacts, usage reports, traces, or upload preparation.",
+        "name": "submission-integrity"
+      },
+      "name": "submission-integrity",
+      "path": "D:/Moved_from_C/Desktop/Orchestrate/.agents/skills/submission-integrity/SKILL.md",
+      "sections": {
+        "Activation conditions": true,
+        "Completion criteria": true,
+        "Failure handling": true,
+        "Mandatory procedure": true,
+        "Prohibited practices": true,
+        "Purpose": true,
+        "Relevant project source files": true,
+        "Required inputs": true,
+        "Verification commands or evidence requirements": true
+      },
+      "sha256": "f1f7189f95969b889bf5a8873d504cb59b14aa38d227f31d549bba8bc8e9b9fd"
+    },
+    {
+      "errors": [],
+      "exists": true,
+      "expected_name": "obligation-synthesis",
+      "frontmatter": {
+        "description": "Synthesize only missing Orchestrate decision content from the original request, validated obligations, and verified evidence while preserving independently checked allocations and calculations.",
+        "name": "obligation-synthesis"
+      },
+      "name": "obligation-synthesis",
+      "path": "D:/Moved_from_C/Desktop/Orchestrate/.agents/skills/obligation-synthesis/SKILL.md",
+      "sections": {
+        "Activation conditions": true,
+        "Completion criteria": true,
+        "Failure handling": true,
+        "Mandatory procedure": true,
+        "Prohibited practices": true,
+        "Purpose": true,
+        "Relevant project source files": true,
+        "Required inputs": true,
+        "Verification commands or evidence requirements": true
+      },
+      "sha256": "5b618675c4e90a9b7fa360bf3ec303b80b5093c15569d6965268a07269f2ec96"
+    },
+    {
+      "errors": [],
+      "exists": true,
+      "expected_name": "comparison-taxonomy",
+      "frontmatter": {
+        "description": "Classify and verify Orchestrate comparisons as historical, performance, funnel, video, counterfactual, peer, completed experiment, or proposed experiment.",
+        "name": "comparison-taxonomy"
+      },
+      "name": "comparison-taxonomy",
+      "path": "D:/Moved_from_C/Desktop/Orchestrate/.agents/skills/comparison-taxonomy/SKILL.md",
+      "sections": {
+        "Activation conditions": true,
+        "Completion criteria": true,
+        "Failure handling": true,
+        "Mandatory procedure": true,
+        "Prohibited practices": true,
+        "Purpose": true,
+        "Relevant project source files": true,
+        "Required inputs": true,
+        "Verification commands or evidence requirements": true
+      },
+      "sha256": "926b3ea602e460aba00b3ab4f35b2d3d0b1bcfa6ed20b8cf427904618262fd5e"
+    },
+    {
+      "errors": [],
+      "exists": true,
+      "expected_name": "evaluator-calibration",
+      "frontmatter": {
+        "description": "Calibrate the Orchestrate evaluator with independently labeled positive and negative semantic, numeric, comparison, creative, and constraint examples and report false positives and false negatives.",
+        "name": "evaluator-calibration"
+      },
+      "name": "evaluator-calibration",
+      "path": "D:/Moved_from_C/Desktop/Orchestrate/.agents/skills/evaluator-calibration/SKILL.md",
+      "sections": {
+        "Activation conditions": true,
+        "Completion criteria": true,
+        "Failure handling": true,
+        "Mandatory procedure": true,
+        "Prohibited practices": true,
+        "Purpose": true,
+        "Relevant project source files": true,
+        "Required inputs": true,
+        "Verification commands or evidence requirements": true
+      },
+      "sha256": "760a94fd00cf2ff2c4e0211ed53a007aee28642c3af49fa11f71813076d836cf"
+    },
+    {
+      "errors": [],
+      "exists": true,
+      "expected_name": "trace-and-cost-integrity",
+      "frontmatter": {
+        "description": "Account for every Orchestrate model invocation, retry, failure, cache hit, token measurement, and cost without duplication, omission, or secret leakage.",
+        "name": "trace-and-cost-integrity"
+      },
+      "name": "trace-and-cost-integrity",
+      "path": "D:/Moved_from_C/Desktop/Orchestrate/.agents/skills/trace-and-cost-integrity/SKILL.md",
+      "sections": {
+        "Activation conditions": true,
+        "Completion criteria": true,
+        "Failure handling": true,
+        "Mandatory procedure": true,
+        "Prohibited practices": true,
+        "Purpose": true,
+        "Relevant project source files": true,
+        "Required inputs": true,
+        "Verification commands or evidence requirements": true
+      },
+      "sha256": "4e7a98105e71ac4ed5b3052f624c17e751da64122c166ffc428979096ed939cb"
+    }
+  ]
+}

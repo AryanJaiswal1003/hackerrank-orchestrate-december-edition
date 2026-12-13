@@ -1,0 +1,31 @@
+{
+  "cases": 37,
+  "overall": {
+    "PARTIAL": 24,
+    "PASS": 13
+  },
+  "allocation_pass": 37,
+  "prompt_tokens": 161998,
+  "completion_tokens": 37395,
+  "model_calls": 200,
+  "usage": {
+    "logical_calls": 200,
+    "trace_records": 200,
+    "attempts": 274,
+    "prompt_tokens": 161998,
+    "completion_tokens": 37395,
+    "unknown_prompt_token_records": 64,
+    "unknown_completion_token_records": 64,
+    "retries": 92,
+    "cache_hits": 18,
+    "errors": 46,
+    "statuses": {
+      "success": 136,
+      "cache_hit": 18,
+      "error": 46
+    },
+    "duplicate_call_ids": [],
+    "duplicate_attempt_ids": [],
+    "reconciled": true
+  }
+}

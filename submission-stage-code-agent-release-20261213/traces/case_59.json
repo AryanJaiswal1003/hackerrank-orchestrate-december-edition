@@ -1,0 +1,92 @@
+{
+  "case_id": "case_59",
+  "model": "gpt-4o-mini",
+  "contract": {
+    "allocation_mode": "exclusive_block",
+    "allow_partial_allocation": false,
+    "maximum_selected_options": null,
+    "positive_net_value_required": true,
+    "projection_method": null,
+    "rounding_method": null,
+    "obligations": [
+      {
+        "obligation_id": "obligation_1",
+        "obligation_type": "verify_eligibility",
+        "description": "Verify eligibility of the Los Angeles pickup placement based on the settled historical secondary rate.",
+        "source_text": "Use the settled historical secondary rate to check eligibility.",
+        "dependencies": [],
+        "evidence_required": [],
+        "required": true,
+        "status": "pending"
+      },
+      {
+        "obligation_id": "obligation_2",
+        "obligation_type": "compute_metric",
+        "description": "Project whole qualifying outcomes by multiplying the reservation price by historical outcomes per historical ad dollar and rounding down.",
+        "source_text": "For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down.",
+        "dependencies": [],
+        "evidence_required": [],
+        "required": true,
+        "status": "pending"
+      },
+      {
+        "obligation_id": "obligation_3",
+        "obligation_type": "resolve_financial_terms",
+        "description": "Calculate the net value for each reservation by using the signed contribution per qualifying order before incentives, subtracting the per-order incentive, and then subtracting the reservation price from total contribution.",
+        "source_text": "Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution.",
+        "dependencies": [],
+        "evidence_required": [],
+        "required": true,
+        "status": "pending"
+      }
+    ],
+    "unresolved": []
+  },
+  "gaps": [
+    "Count each paid featured tiramisu drink order once, after fulfillment. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. | Count each paid featured tiramisu drink order once, after fulfillment. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value."
+  ],
+  "done": [
+    "retrieve",
+    "solve",
+    "evaluate"
+  ],
+  "calls": [
+    {
+      "purpose": "interpret",
+      "prompt_tokens": 1536,
+      "completion_tokens": 352
+    },
+    {
+      "purpose": "completeness",
+      "prompt_tokens": 523,
+      "completion_tokens": 93
+    },
+    {
+      "purpose": "interpret",
+      "prompt_tokens": 1610,
+      "completion_tokens": 296
+    },
+    {
+      "purpose": "completeness",
+      "prompt_tokens": 491,
+      "completion_tokens": 94
+    },
+    {
+      "purpose": "signed_terms",
+      "prompt_tokens": 361,
+      "completion_tokens": 157
+    }
+  ],
+  "notes": [
+    "net_value_missing_unit_value",
+    "exclusive_block"
+  ],
+  "verification": {
+    "passed": true,
+    "failures": []
+  },
+  "creative": null,
+  "comparisons": [],
+  "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_340\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": 0
+}

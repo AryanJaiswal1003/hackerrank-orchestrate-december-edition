@@ -1,0 +1,278 @@
+{
+  "cases": 20,
+  "output_consistency": {
+    "PASS": 20
+  },
+  "brief_retrieval": {
+    "PASS": 20
+  },
+  "funded_placements": {
+    "PASS": 20
+  },
+  "reference_optimizer": {
+    "FAIL": 4,
+    "PASS": 16
+  },
+  "findings": [
+    {
+      "case_id": "case_100",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "FAIL",
+        "issue": "allocation_suboptimal",
+        "options": 2,
+        "state_space": 8736
+      }
+    },
+    {
+      "case_id": "case_101",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 18496
+      }
+    },
+    {
+      "case_id": "case_102",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 8646
+      }
+    },
+    {
+      "case_id": "case_103",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 1,
+        "state_space": 109
+      }
+    },
+    {
+      "case_id": "case_106",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 22801
+      }
+    },
+    {
+      "case_id": "case_107",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 25921
+      }
+    },
+    {
+      "case_id": "case_109",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 9248
+      }
+    },
+    {
+      "case_id": "case_111",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 1,
+        "state_space": 131
+      }
+    },
+    {
+      "case_id": "case_112",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 14641
+      }
+    },
+    {
+      "case_id": "case_113",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "FAIL",
+        "issue": "allocation_suboptimal",
+        "options": 2,
+        "state_space": 2990
+      }
+    },
+    {
+      "case_id": "case_114",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 13041
+      }
+    },
+    {
+      "case_id": "case_115",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 7938
+      }
+    },
+    {
+      "case_id": "case_116",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 22801
+      }
+    },
+    {
+      "case_id": "case_117",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 18496
+      }
+    },
+    {
+      "case_id": "case_118",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 1,
+        "state_space": 78
+      }
+    },
+    {
+      "case_id": "case_119",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 8646
+      }
+    },
+    {
+      "case_id": "case_121",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "FAIL",
+        "issue": "allocation_suboptimal",
+        "options": 2,
+        "state_space": 3763
+      }
+    },
+    {
+      "case_id": "case_122",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "FAIL",
+        "issue": "allocation_suboptimal",
+        "options": 2,
+        "state_space": 4968
+      }
+    },
+    {
+      "case_id": "case_123",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 18496
+      }
+    },
+    {
+      "case_id": "case_124",
+      "findings": [],
+      "output_consistency": "PASS",
+      "brief_retrieval": "PASS",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 10658
+      }
+    }
+  ]
+}

@@ -1,0 +1,536 @@
+{
+  "cases": 20,
+  "output_consistency": {
+    "PASS": 19,
+    "FAIL": 1
+  },
+  "brief_retrieval": {
+    "FAIL": 20
+  },
+  "funded_placements": {
+    "PASS": 20
+  },
+  "reference_optimizer": {
+    "DEFERRED": 4,
+    "PASS": 15,
+    "FAIL": 1
+  },
+  "findings": [
+    {
+      "case_id": "case_100",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "DEFERRED",
+        "reason": "bounded oracle state space 1406496 exceeds 200000"
+      }
+    },
+    {
+      "case_id": "case_101",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 18496
+      }
+    },
+    {
+      "case_id": "case_102",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 8646
+      }
+    },
+    {
+      "case_id": "case_103",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 1,
+        "state_space": 109
+      }
+    },
+    {
+      "case_id": "case_106",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 22801
+      }
+    },
+    {
+      "case_id": "case_107",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 25921
+      }
+    },
+    {
+      "case_id": "case_109",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 9248
+      }
+    },
+    {
+      "case_id": "case_111",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "FAIL",
+        "issue": "allocation_suboptimal",
+        "options": 2,
+        "state_space": 17161
+      }
+    },
+    {
+      "case_id": "case_112",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 14641
+      }
+    },
+    {
+      "case_id": "case_113",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "DEFERRED",
+        "reason": "bounded oracle state space 304980 exceeds 200000"
+      }
+    },
+    {
+      "case_id": "case_114",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 13041
+      }
+    },
+    {
+      "case_id": "case_115",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 7938
+      }
+    },
+    {
+      "case_id": "case_116",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 22801
+      }
+    },
+    {
+      "case_id": "case_117",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 18496
+      }
+    },
+    {
+      "case_id": "case_118",
+      "findings": [
+        {
+          "code": "invalid_metric",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "FAIL",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 1,
+        "state_space": 78
+      }
+    },
+    {
+      "case_id": "case_119",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 8646
+      }
+    },
+    {
+      "case_id": "case_121",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "DEFERRED",
+        "reason": "bounded oracle state space 346196 exceeds 200000"
+      }
+    },
+    {
+      "case_id": "case_122",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "DEFERRED",
+        "reason": "bounded oracle state space 432216 exceeds 200000"
+      }
+    },
+    {
+      "case_id": "case_123",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 18496
+      }
+    },
+    {
+      "case_id": "case_124",
+      "findings": [
+        {
+          "code": "brief_identity_mismatch",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_context_missing",
+          "severity": "fail"
+        },
+        {
+          "code": "brief_not_used_before_interpretation",
+          "severity": "fail"
+        }
+      ],
+      "output_consistency": "PASS",
+      "brief_retrieval": "FAIL",
+      "funded_placements": "PASS",
+      "reference_optimizer": {
+        "status": "PASS",
+        "issue": null,
+        "options": 2,
+        "state_space": 10658
+      }
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "case_id": "case_05",
+  "model": "gpt-4o-mini",
+  "contract": {
+    "allocation_mode": "continuous",
+    "allow_partial_allocation": true,
+    "maximum_selected_options": null,
+    "positive_net_value_required": true,
+    "projection_method": null,
+    "rounding_method": null,
+    "obligations": [
+      {
+        "obligation_id": "obligation_1",
+        "obligation_type": "compute_metric",
+        "description": "Turn the confirmed gift claims for your two selected placements into claims per $100 of observed ad spend so the field team knows which booking to call first.",
+        "source_text": "Turn the confirmed gift claims for your two selected placements into claims per $100 of observed ad spend so the field team knows which booking to call first.",
+        "dependencies": [],
+        "evidence_required": [],
+        "required": true,
+        "status": "pending"
+      },
+      {
+        "obligation_id": "obligation_2",
+        "obligation_type": "retrieve_evidence",
+        "description": "Provide a timestamp related to the confirmed gift claims.",
+        "source_text": "The question asks for a timestamp related to the confirmed gift claims, which is not covered by any obligation.",
+        "dependencies": [],
+        "evidence_required": [],
+        "required": true,
+        "status": "pending"
+      }
+    ],
+    "constraints": [
+      {
+        "constraint_id": "constraint_1",
+        "constraint_type": "current_rollout",
+        "source_text": "Cadbury can still book ads around participating Secret Santa posters in Greater London and the West Midlands.",
+        "entity": "case_05",
+        "value": "1",
+        "applicability": "2026-12-07",
+        "effective_date": "2026-12-07",
+        "uncertainty_status": "none"
+      },
+      {
+        "constraint_id": "constraint_2",
+        "constraint_type": "budget",
+        "source_text": "Turn the confirmed gift claims for your two selected placements into claims per $100 of observed ad spend so the field team knows which booking to call first.",
+        "entity": "budget_usd",
+        "value": "182.0",
+        "applicability": "2026-12-07",
+        "effective_date": "2026-12-07",
+        "uncertainty_status": "none"
+      },
+      {
+        "constraint_id": "constraint_3",
+        "constraint_type": "divisibility",
+        "source_text": "Turn the confirmed gift claims for your two selected placements into claims per $100 of observed ad spend so the field team knows which booking to call first.",
+        "entity": "budget_usd",
+        "value": "182.0",
+        "applicability": "2026-12-07",
+        "effective_date": "2026-12-07",
+        "uncertainty_status": "none"
+      }
+    ],
+    "unresolved": [],
+    "compiler_notes": []
+  },
+  "gaps": [
+    {
+      "omitted_requirement": "Provide a timestamp related to the confirmed gift claims.",
+      "source_text": "The question asks for a timestamp related to the confirmed gift claims, which is not covered by any obligation.",
+      "category": "constraint"
+    }
+  ],
+  "done": [
+    "retrieve",
+    "solve",
+    "evaluate"
+  ],
+  "calls": [
+    {
+      "purpose": "interpret",
+      "prompt_tokens": 1921,
+      "completion_tokens": 441
+    },
+    {
+      "purpose": "completeness",
+      "prompt_tokens": 453,
+      "completion_tokens": 60
+    },
+    {
+      "purpose": "interpret",
+      "prompt_tokens": 1961,
+      "completion_tokens": 467
+    },
+    {
+      "purpose": "completeness",
+      "prompt_tokens": 455,
+      "completion_tokens": 52
+    }
+  ],
+  "notes": [
+    "ad_18|scope_117: no_remaining_room",
+    "ad_21|scope_88: no_remaining_room",
+    "ad_18|scope_88: no_remaining_room",
+    "ad_22|scope_117: no_remaining_room",
+    "positive budget without a sourced indivisible booking",
+    "continuous"
+  ],
+  "verification": {
+    "passed": true,
+    "failures": []
+  },
+  "creative": null,
+  "comparisons": [],
+  "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_117\"},\"allocation_usd\":87},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_88\"},\"allocation_usd\":74}]",
+  "unallocated_budget_usd": 21
+}

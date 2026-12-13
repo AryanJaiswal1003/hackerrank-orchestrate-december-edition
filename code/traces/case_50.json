@@ -1,0 +1,250 @@
+{
+  "case_id": "case_50",
+  "model": "gpt-4o-mini",
+  "contract": {
+    "allocation_mode": "exclusive_block",
+    "allow_partial_allocation": false,
+    "maximum_selected_options": null,
+    "positive_net_value_required": true,
+    "projection_method": null,
+    "rounding_method": null,
+    "obligations": [
+      {
+        "obligation_id": "obligation_1",
+        "obligation_type": "propose_experiment",
+        "description": "Reserve the supported rollout in New York City and Chicago first.",
+        "source_text": "IKEA wants a New York City test that surfaces the eligible dresser model check before people request a free kit.",
+        "dependencies": [],
+        "evidence_required": [],
+        "required": true,
+        "status": "pending",
+        "requirement_type": null,
+        "supporting_request_text": null,
+        "expected_output_fields": [],
+        "calculation_dependencies": [],
+        "verification_conditions": [],
+        "observed_answer": null,
+        "verification_status": "unverified",
+        "failure_diagnostics": [],
+        "targeted_repair_operation": null
+      },
+      {
+        "obligation_id": "obligation_2",
+        "obligation_type": "compute_metric",
+        "description": "Count each eligible anchoring-kit request once after fulfillment confirms it.",
+        "source_text": "Count each eligible anchoring-kit request once after fulfillment confirms it.",
+        "dependencies": [],
+        "evidence_required": [],
+        "required": true,
+        "status": "pending",
+        "requirement_type": null,
+        "supporting_request_text": null,
+        "expected_output_fields": [],
+        "calculation_dependencies": [],
+        "verification_conditions": [],
+        "observed_answer": null,
+        "verification_status": "unverified",
+        "failure_diagnostics": [],
+        "targeted_repair_operation": null
+      }
+    ],
+    "constraints": [
+      {
+        "constraint_id": "constraint_1",
+        "constraint_type": "current_rollout",
+        "source_text": "IKEA wants a New York City test that surfaces the eligible dresser model check before people request a free kit.",
+        "entity": "case_50",
+        "value": "1",
+        "applicability": "current",
+        "effective_date": null,
+        "uncertainty_status": "certain"
+      },
+      {
+        "constraint_id": "constraint_2",
+        "constraint_type": "fixed_booking",
+        "source_text": "Use the signed New York placement quote to price the test and decide whether both arms can report by January 31.",
+        "entity": "New York placement quote",
+        "value": "signed",
+        "applicability": "pricing",
+        "effective_date": "2026-01-31",
+        "uncertainty_status": "certain"
+      },
+      {
+        "constraint_id": "constraint_3",
+        "constraint_type": "mutual_exclusion",
+        "source_text": "Reserve the supported rollout in New York City and Chicago first.",
+        "entity": "New York City and Chicago",
+        "value": "1",
+        "applicability": "rollout",
+        "effective_date": null,
+        "uncertainty_status": "certain"
+      }
+    ],
+    "unresolved": [],
+    "compiler_notes": []
+  },
+  "gaps": [
+    {
+      "omitted_requirement": "Use the signed New York placement quote to price the test and decide whether both arms can report by January 31.",
+      "source_text": "Use the signed New York placement quote to price the test and decide whether both arms can report by January 31.",
+      "category": "explanation"
+    }
+  ],
+  "done": [
+    "retrieve",
+    "creative",
+    "experiment",
+    "solve",
+    "evaluate",
+    "repair",
+    "evaluate",
+    "repair",
+    "evaluate"
+  ],
+  "calls": [
+    {
+      "purpose": "interpret",
+      "prompt_tokens": 2106,
+      "completion_tokens": 575,
+      "call_id": "f6894d27-d680-4025-937c-e1224004c701",
+      "role": "llm",
+      "cache_hit": false,
+      "attempts": [
+        {
+          "attempt_id": "4cec7f22-1e11-44cb-89ee-f4971639cb02",
+          "status": "success"
+        }
+      ],
+      "attempt": 1,
+      "status": "success"
+    },
+    {
+      "purpose": "completeness",
+      "prompt_tokens": 484,
+      "completion_tokens": 48,
+      "call_id": "8180d58b-acc1-40c3-a5a3-394f147f0f93",
+      "role": "eval",
+      "cache_hit": false,
+      "attempts": [
+        {
+          "attempt_id": "48bee896-ff8a-411e-ab20-5413b3caec67",
+          "status": "success"
+        }
+      ],
+      "attempt": 1,
+      "status": "success"
+    },
+    {
+      "purpose": "interpret",
+      "prompt_tokens": 2134,
+      "completion_tokens": 497,
+      "call_id": "07a7090e-ff4d-4459-9c3b-c761afc2b637",
+      "role": "llm",
+      "cache_hit": false,
+      "attempts": [
+        {
+          "attempt_id": "1960ad2c-aeb1-4a56-844f-4c47faf68947",
+          "status": "success"
+        }
+      ],
+      "attempt": 1,
+      "status": "success"
+    },
+    {
+      "purpose": "completeness",
+      "prompt_tokens": 413,
+      "completion_tokens": 68,
+      "call_id": "ae1f11ed-d664-45ec-925f-c768627848b6",
+      "role": "eval",
+      "cache_hit": false,
+      "attempts": [
+        {
+          "attempt_id": "a285553d-5f6f-4ba7-a716-27864eb7b490",
+          "status": "success"
+        }
+      ],
+      "attempt": 1,
+      "status": "success"
+    },
+    {
+      "purpose": "vision",
+      "call_id": "53b10f4e-55f3-4231-b5d7-1728b8f77429",
+      "role": "vision",
+      "status": "cache_hit",
+      "cache_hit": true,
+      "attempt": 0,
+      "attempts": [],
+      "prompt_tokens": null,
+      "completion_tokens": null
+    },
+    {
+      "purpose": "vision",
+      "call_id": "b3e2cec3-43c3-459f-beb5-34fe0869297c",
+      "role": "vision",
+      "status": "cache_hit",
+      "cache_hit": true,
+      "attempt": 0,
+      "attempts": [],
+      "prompt_tokens": null,
+      "completion_tokens": null
+    },
+    {
+      "purpose": "constraint_validation",
+      "prompt_tokens": 325,
+      "completion_tokens": 56,
+      "call_id": "a3d23a34-8996-465c-b4b0-54a41b9a507a",
+      "role": "eval",
+      "cache_hit": false,
+      "attempts": [
+        {
+          "attempt_id": "c23cd53b-517f-4800-9f07-3a755176dbd2",
+          "status": "success"
+        }
+      ],
+      "attempt": 1,
+      "status": "success"
+    }
+  ],
+  "notes": [
+    "rejected fixed_booking: quote does not state that booking restriction",
+    "rejected mutual_exclusion: quote does not state that booking restriction",
+    "positive budget without a sourced indivisible booking",
+    "rejected model mode exclusive_block",
+    "rejected fixed_booking: quote does not state that booking restriction",
+    "rejected mutual_exclusion: quote does not state that booking restriction",
+    "positive budget without a sourced indivisible booking",
+    "rejected model mode exclusive_block",
+    "continuous"
+  ],
+  "verification": {
+    "passed": true,
+    "failures": []
+  },
+  "creative": [
+    {
+      "ad_id": "ad_01",
+      "path": "free-kit-family-context-1336231831609815.jpg",
+      "sha256": "18910fcb79c79eca313bab5e580bede1938df2591dd472538624b541a3bcfc86",
+      "modality": "image",
+      "description": "The image features a woman holding a power drill, standing confidently with her arms crossed, while a young child plays with colorful blocks on the floor. The text above her reads, \"Anchoring furniture keeps homes safer.\""
+    },
+    {
+      "ad_id": "ad_05",
+      "path": "wall-anchoring-general-959169843241535-preview-1881889356124209.jpg",
+      "sha256": "555558fb98409d134305b82e0a97e9c6b32d1a08da4d2c454493972ef3d4e929",
+      "modality": "image",
+      "description": "The image features a woman with short hair, wearing a floral top and a red cardigan, standing next to a white dresser that is tilted with several drawers open, revealing various items inside. There is also a green decorative object and a lamp on top of the dresser, but no readable words are visible."
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_id": null,
+      "arms": [
+        "current version",
+        "requested change"
+      ]
+    }
+  ],
+  "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_287\"},\"allocation_usd\":47},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_288\"},\"allocation_usd\":68}]",
+  "unallocated_budget_usd": 51
+}

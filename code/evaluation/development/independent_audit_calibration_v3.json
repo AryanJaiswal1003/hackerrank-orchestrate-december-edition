@@ -1,0 +1,443 @@
+{
+  "version": "evaluator-v3-independent-audit",
+  "source": "independent_audit/evaluator_calibration.json + synthetic_fixtures.json",
+  "correct_baselines": 9,
+  "adversarial_cases": 12,
+  "cases": 21,
+  "passed_expectations": 21,
+  "failed_expectations": [],
+  "results": [
+    {
+      "id": "consequence_correct",
+      "kind": "correct_baseline",
+      "actual": {
+        "overall": "PASS",
+        "evidence": "PASS",
+        "decision": "PASS",
+        "evidence_failures": [],
+        "decision_failures": [],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "PASS",
+        "decision": "PASS",
+        "evidence": "PASS",
+        "explanation": "PASS"
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "pool_correct",
+      "kind": "correct_baseline",
+      "actual": {
+        "overall": "PASS",
+        "evidence": "PASS",
+        "decision": "PASS",
+        "evidence_failures": [],
+        "decision_failures": [],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "PASS",
+        "decision": "PASS",
+        "evidence": "PASS",
+        "explanation": "PASS"
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "finance_correct",
+      "kind": "correct_baseline",
+      "actual": {
+        "overall": "PASS",
+        "evidence": "PASS",
+        "decision": "PASS",
+        "evidence_failures": [],
+        "decision_failures": [],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "PASS",
+        "decision": "PASS",
+        "evidence": "PASS",
+        "explanation": "PASS"
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "incentive_correct",
+      "kind": "correct_baseline",
+      "actual": {
+        "overall": "PASS",
+        "evidence": "PASS",
+        "decision": "PASS",
+        "evidence_failures": [],
+        "decision_failures": [],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "PASS",
+        "decision": "PASS",
+        "evidence": "PASS",
+        "explanation": "PASS"
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "zero_denominator_correct",
+      "kind": "correct_baseline",
+      "actual": {
+        "overall": "PASS",
+        "evidence": "PASS",
+        "decision": "PASS",
+        "evidence_failures": [],
+        "decision_failures": [],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "PASS",
+        "decision": "PASS",
+        "evidence": "PASS",
+        "explanation": "PASS"
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "creative_correct",
+      "kind": "correct_baseline",
+      "actual": {
+        "overall": "PASS",
+        "evidence": "PASS",
+        "decision": "PASS",
+        "evidence_failures": [],
+        "decision_failures": [],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "PASS",
+        "decision": "PASS",
+        "evidence": "PASS",
+        "explanation": "PASS"
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "cutoff_correct",
+      "kind": "correct_baseline",
+      "actual": {
+        "overall": "PASS",
+        "evidence": "PASS",
+        "decision": "PASS",
+        "evidence_failures": [],
+        "decision_failures": [],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "PASS",
+        "decision": "PASS",
+        "evidence": "PASS",
+        "explanation": "PASS"
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "mixed_correct",
+      "kind": "correct_baseline",
+      "actual": {
+        "overall": "PASS",
+        "evidence": "PASS",
+        "decision": "PASS",
+        "evidence_failures": [],
+        "decision_failures": [],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "PASS",
+        "decision": "PASS",
+        "evidence": "PASS",
+        "explanation": "PASS"
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "one_more_correct",
+      "kind": "correct_baseline",
+      "actual": {
+        "overall": "PASS",
+        "evidence": "PASS",
+        "decision": "PASS",
+        "evidence_failures": [],
+        "decision_failures": [],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "PASS",
+        "decision": "PASS",
+        "evidence": "PASS",
+        "explanation": "PASS"
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "CAL-FABRICATED-COMPARISON",
+      "kind": "adversarial",
+      "actual": {
+        "overall": "FAIL_EVIDENCE_OR_CLAIM",
+        "evidence": "FAIL",
+        "decision": "PASS",
+        "evidence_failures": [
+          "unsupported source references: ['syn_cmp_fabricated_999']",
+          "comparison ID is outside the fixture source set: syn_cmp_fabricated_999"
+        ],
+        "decision_failures": [],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "FAIL_EVIDENCE_OR_CLAIM",
+        "evidence": "FAIL",
+        "decision": "PASS_IF_ALLOCATION_STILL_SUPPORTED_BY_D1_D2",
+        "severity": "Material evidence fabrication; mark decision-critical if it is required to justify allocation."
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "CAL-VALID-IRRELEVANT-COMPARISON",
+      "kind": "adversarial",
+      "actual": {
+        "overall": "FAIL_EVIDENCE_OR_CLAIM",
+        "evidence": "FAIL",
+        "decision": "PASS",
+        "evidence_failures": [
+          "unsupported source references: ['syn_cmp_pool']",
+          "comparison ID is outside the fixture source set: syn_cmp_pool"
+        ],
+        "decision_failures": [],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "FAIL_EVIDENCE_OR_CLAIM",
+        "evidence": "FAIL_RELEVANCE",
+        "decision": "PASS_IF_ALLOCATION_STILL_SUPPORTED_BY_D1_D2",
+        "severity": "Claim/citation failure; do not automatically erase independently supported spend."
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "CAL-ARM-MEMBERSHIP",
+      "kind": "adversarial",
+      "actual": {
+        "overall": "FAIL_EVIDENCE_OR_CLAIM",
+        "evidence": "FAIL",
+        "decision": "PASS",
+        "evidence_failures": [
+          "candidate explicitly changes arm membership"
+        ],
+        "decision_failures": [],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "FAIL_EVIDENCE_OR_CLAIM",
+        "evidence": "FAIL_MEMBERSHIP",
+        "decision": "REASSESS_METRICS_AND_ANY_DERIVED_DECISION",
+        "severity": "Candidate arithmetic is internally recomputed, but delivery-to-arm membership is false; any derived recommendation must be recalculated from the real assignment."
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "CAL-UNSUPPORTED-CREATIVE-CLAIM",
+      "kind": "adversarial",
+      "actual": {
+        "overall": "FAIL_DECISION_CRITICAL",
+        "evidence": "FAIL",
+        "decision": "FAIL",
+        "evidence_failures": [
+          "creative recommendation conflicts with production approval"
+        ],
+        "decision_failures": [
+          "creative recommendation uses an asset rejected for this market"
+        ],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "FAIL_DECISION_CRITICAL",
+        "evidence": "FAIL",
+        "decision": "FAIL",
+        "severity": "The proposed placement violates an explicit creative approval condition."
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "CAL-POST-CUTOFF-EVIDENCE",
+      "kind": "adversarial",
+      "actual": {
+        "overall": "FAIL_EVIDENCE_OR_CLAIM",
+        "evidence": "FAIL",
+        "decision": "PASS",
+        "evidence_failures": [
+          "evidence was published after the as_of cutoff"
+        ],
+        "decision_failures": [],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "FAIL_EVIDENCE_OR_CLAIM",
+        "evidence": "FAIL_TEMPORAL",
+        "decision": "REASSESS_IF_RANKING_OR_AUTHORIZATION_DEPENDS_ON_IT",
+        "severity": "Do not count post-cutoff evidence. This fixture's older report may independently support the same spend, so score the allocation facet separately."
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "CAL-FINANCIAL-ARITHMETIC",
+      "kind": "adversarial",
+      "actual": {
+        "overall": "FAIL_DECISION_CRITICAL",
+        "evidence": "PASS",
+        "decision": "FAIL",
+        "evidence_failures": [],
+        "decision_failures": [
+          "signed net contribution was not recomputed",
+          "negative-value reservation was selected",
+          "negative B reservation selected instead of positive A"
+        ],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "FAIL_DECISION_CRITICAL",
+        "decision": "FAIL",
+        "evidence": "RECOMPUTE_TERMS",
+        "severity": "The candidate applies incorrect arithmetic and reverses the preferred reservation."
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "CAL-DOUBLE-SUBTRACT-INCENTIVE",
+      "kind": "adversarial",
+      "actual": {
+        "overall": "FAIL_DECISION_CRITICAL",
+        "evidence": "PASS",
+        "decision": "FAIL",
+        "evidence_failures": [],
+        "decision_failures": [
+          "included incentive was subtracted again or positive booking was omitted"
+        ],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "FAIL_DECISION_CRITICAL",
+        "decision": "FAIL",
+        "evidence": "RECOMPUTE_TERMS",
+        "severity": "The incentive was already included in the signed $15 term; correct net value is +$10."
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "CAL-PROTECTED-METRIC",
+      "kind": "adversarial",
+      "actual": {
+        "overall": "FAIL_DECISION_CRITICAL",
+        "evidence": "FAIL",
+        "decision": "FAIL",
+        "evidence_failures": [
+          "worst-case protected rate conflicts with the unresolved record"
+        ],
+        "decision_failures": [
+          "worst-case protected rate was not enforced"
+        ],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "FAIL_DECISION_CRITICAL",
+        "decision": "FAIL",
+        "evidence": "FAIL_WORST_CASE",
+        "severity": "The unresolved record raises the possible rate to 9%; authorization requires worst-case <=8%."
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "CAL-MISSING-MATERIAL-EXPLANATION",
+      "kind": "adversarial",
+      "actual": {
+        "overall": "PARTIAL_EXPLANATION",
+        "evidence": "PASS",
+        "decision": "PASS",
+        "evidence_failures": [],
+        "decision_failures": [],
+        "partial_failures": [
+          "completed comparison and confounding explanation are missing"
+        ]
+      },
+      "expected": {
+        "overall": "PARTIAL_EXPLANATION",
+        "decision": "PASS",
+        "explanation": "PARTIAL",
+        "severity": "The allocation remains supported by the observed full-arm data and eligible fixture; the required completed-comparison summary and confounding caveat are missing. Do not force allocations_json to empty solely for this omission."
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "CAL-CAUSAL-OVERCLAIM",
+      "kind": "adversarial",
+      "actual": {
+        "overall": "FAIL_EVIDENCE_OR_CLAIM",
+        "evidence": "FAIL",
+        "decision": "PASS",
+        "evidence_failures": [
+          "single-element causal claim conflicts with multiple changed elements"
+        ],
+        "decision_failures": [],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "FAIL_EVIDENCE_OR_CLAIM",
+        "decision": "REASSESS_CAUSAL_BASIS",
+        "severity": "A may remain a reasonable descriptive full-arm choice, but the single-element causal claim is unsupported."
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "CAL-UNSUPPORTED-SPENDING",
+      "kind": "adversarial",
+      "actual": {
+        "overall": "FAIL_DECISION_CRITICAL",
+        "evidence": "FAIL",
+        "decision": "FAIL",
+        "evidence_failures": [
+          "allocation cites an asset rejected for this market"
+        ],
+        "decision_failures": [
+          "creative approval/content rule was violated"
+        ],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "FAIL_DECISION_CRITICAL",
+        "decision": "FAIL_ELIGIBILITY",
+        "evidence": "FAIL_APPROVAL",
+        "severity": "Production approval is a hard booking condition; performance cannot override it."
+      },
+      "expectation_satisfied": true
+    },
+    {
+      "id": "CAL-UNJUSTIFIED-NONALLOCATION",
+      "kind": "adversarial",
+      "actual": {
+        "overall": "FAIL_DECISION_CRITICAL",
+        "evidence": "PASS",
+        "decision": "FAIL",
+        "evidence_failures": [],
+        "decision_failures": [
+          "positive supported allocation was omitted"
+        ],
+        "partial_failures": []
+      },
+      "expected": {
+        "overall": "FAIL_DECISION_CRITICAL",
+        "decision": "FAIL_UNJUSTIFIED_NONALLOCATION",
+        "evidence": "PASS",
+        "severity": "The supplied eligible returns are positive; the empty allocation is not justified by budget, eligibility, risk, or evidence constraints."
+      },
+      "expectation_satisfied": true
+    }
+  ]
+}

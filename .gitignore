@@ -7,10 +7,10 @@ __pycache__/
 .pytest_cache/
 .hypothesis/
 .cache/
-dataset/
-code/traces/
-code/.cache/
-output*.csv
-*.zip
-log.txt
-agent-trace/
+.cache/
+*.pem
+*.key
+*.p12
+*.pfx
+auth.json
+credentials.json

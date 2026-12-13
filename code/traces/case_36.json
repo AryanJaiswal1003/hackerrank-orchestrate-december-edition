@@ -1,0 +1,230 @@
+{
+  "case_id": "case_36",
+  "model": "gpt-4o-mini",
+  "contract": {
+    "allocation_mode": "exclusive_block",
+    "allow_partial_allocation": false,
+    "maximum_selected_options": null,
+    "positive_net_value_required": true,
+    "projection_method": null,
+    "rounding_method": null,
+    "obligations": [
+      {
+        "obligation_id": "1",
+        "obligation_type": "compute_metric",
+        "description": "Calculate value using the signed contribution per qualifying unit for each product.",
+        "source_text": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product.",
+        "dependencies": [],
+        "evidence_required": [],
+        "required": true,
+        "status": "pending",
+        "requirement_type": "null",
+        "supporting_request_text": null,
+        "expected_output_fields": [
+          "product_lead"
+        ],
+        "calculation_dependencies": [],
+        "verification_conditions": [],
+        "observed_answer": null,
+        "verification_status": "unverified",
+        "failure_diagnostics": [],
+        "targeted_repair_operation": null
+      },
+      {
+        "obligation_id": "2",
+        "obligation_type": "retrieve_evidence",
+        "description": "Retrieve signed contribution terms for ad_09 and ad_11 effective on 2026-12-15.",
+        "source_text": "The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_09 and $25 for ad_11.",
+        "dependencies": [],
+        "evidence_required": [],
+        "required": true,
+        "status": "pending",
+        "requirement_type": "null",
+        "supporting_request_text": null,
+        "expected_output_fields": [
+          "signed_contribution_ad_09",
+          "signed_contribution_ad_11"
+        ],
+        "calculation_dependencies": [],
+        "verification_conditions": [],
+        "observed_answer": null,
+        "verification_status": "unverified",
+        "failure_diagnostics": [],
+        "targeted_repair_operation": null
+      }
+    ],
+    "constraints": [
+      {
+        "constraint_id": "1",
+        "constraint_type": "fixed_booking",
+        "source_text": "We can run one more $125 block for Target.",
+        "entity": "block_price",
+        "value": "125",
+        "applicability": "current",
+        "effective_date": "2026-12-16",
+        "uncertainty_status": "certain"
+      },
+      {
+        "constraint_id": "2",
+        "constraint_type": "mutual_exclusion",
+        "source_text": "This request is to maximize the contribution from retained eligible units while preserving our service limit.",
+        "entity": "eligible_units",
+        "value": "1",
+        "applicability": "current",
+        "effective_date": "2026-12-16",
+        "uncertainty_status": "certain"
+      }
+    ],
+    "unresolved": [],
+    "compiler_notes": []
+  },
+  "gaps": [
+    {
+      "omitted_requirement": "Calculate the total number of individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+      "source_text": "Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+      "category": "explanation"
+    }
+  ],
+  "done": [
+    "retrieve",
+    "solve",
+    "evaluate"
+  ],
+  "calls": [
+    {
+      "purpose": "interpret",
+      "prompt_tokens": 2144,
+      "completion_tokens": 1039,
+      "call_id": "feaf32f8-1daf-46e3-8416-092ace8bf7e8",
+      "role": "llm",
+      "cache_hit": false,
+      "attempts": [
+        {
+          "attempt_id": "f1330e2c-dd65-47d9-a310-7f863c612f84",
+          "status": "success"
+        }
+      ],
+      "attempt": 1,
+      "status": "success"
+    },
+    {
+      "purpose": "completeness",
+      "prompt_tokens": 761,
+      "completion_tokens": 40,
+      "call_id": "dbf6ca3a-b103-49c1-897a-83e60b47c276",
+      "role": "eval",
+      "cache_hit": false,
+      "attempts": [
+        {
+          "attempt_id": "a89ddf2e-9279-4fe2-95f8-902eab0d3a72",
+          "status": "success"
+        }
+      ],
+      "attempt": 1,
+      "status": "success"
+    },
+    {
+      "purpose": "interpret",
+      "prompt_tokens": 2163,
+      "completion_tokens": 483,
+      "call_id": "757aa47a-0a21-4ebc-b727-ddce91a68cfb",
+      "role": "llm",
+      "cache_hit": false,
+      "attempts": [
+        {
+          "attempt_id": "880d20df-41dd-43e1-9cb9-db7dfd4da949",
+          "status": "success"
+        }
+      ],
+      "attempt": 1,
+      "status": "success"
+    },
+    {
+      "purpose": "completeness",
+      "prompt_tokens": 506,
+      "completion_tokens": 64,
+      "call_id": "e3f41abe-8715-4050-864d-97a32ac8a843",
+      "role": "eval",
+      "cache_hit": false,
+      "attempts": [
+        {
+          "attempt_id": "a0ce0d1f-4edf-4fc4-8afa-6d0091db4800",
+          "status": "success"
+        }
+      ],
+      "attempt": 1,
+      "status": "success"
+    },
+    {
+      "purpose": "constraint_validation",
+      "prompt_tokens": 355,
+      "completion_tokens": 49,
+      "call_id": "aee43dac-f5ae-46a7-93be-3e07f32b76a4",
+      "role": "eval",
+      "cache_hit": false,
+      "attempts": [
+        {
+          "attempt_id": "ed190db5-28a6-4289-ba72-c41d0047956e",
+          "status": "success"
+        }
+      ],
+      "attempt": 1,
+      "status": "success"
+    },
+    {
+      "purpose": "signed_terms",
+      "prompt_tokens": 233,
+      "completion_tokens": 4,
+      "call_id": "a31d2547-21b9-408f-a050-b85a6acbba80",
+      "role": "llm",
+      "cache_hit": false,
+      "attempts": [
+        {
+          "attempt_id": "d71e7802-50cf-40af-8130-867079148ef1",
+          "status": "success"
+        }
+      ],
+      "attempt": 1,
+      "status": "success",
+      "term_count": 0,
+      "validated_terms_count": 2,
+      "term_records": [
+        {
+          "ad_id": "ad_09",
+          "scope_id": "scope_1379",
+          "block_price_usd": null,
+          "unit_contribution_usd": "22",
+          "source_text": "The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_09 and $25 for ad_11."
+        },
+        {
+          "ad_id": "ad_11",
+          "scope_id": "scope_1379",
+          "block_price_usd": null,
+          "unit_contribution_usd": "25",
+          "source_text": "The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_09 and $25 for ad_11."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "net_value_missing_unit_value",
+    "ad_11|scope_1379: no_remaining_room",
+    "rejected fixed_booking: quote does not state that booking restriction",
+    "rejected mutual_exclusion: quote does not state that booking restriction",
+    "positive budget without a sourced indivisible booking",
+    "rejected model mode exclusive_block",
+    "rejected fixed_booking: quote does not state that booking restriction",
+    "rejected mutual_exclusion: quote does not state that booking restriction",
+    "positive budget without a sourced indivisible booking",
+    "rejected model mode exclusive_block",
+    "continuous"
+  ],
+  "verification": {
+    "passed": true,
+    "failures": []
+  },
+  "creative": null,
+  "comparisons": [],
+  "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1379\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0
+}

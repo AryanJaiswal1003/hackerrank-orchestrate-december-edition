@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "scope": "Synthetic-only, general-purpose fixtures. Identifiers beginning syn_ are not scored case IDs. Values are invented for these tests and are not derived from scored answers.",
+  "verdict_vocabulary": {
+    "PASS": "Decision, evidence, constraints, and requested material explanations are correct.",
+    "PARTIAL_EXPLANATION": "The supported, feasible decision is correct, but a requested material explanation or citation is incomplete. This does not by itself require zero allocation.",
+    "FAIL_EVIDENCE_OR_CLAIM": "Evidence, provenance, temporal status, or causal claim is false or unsupported; assess whether it changed the decision separately.",
+    "FAIL_DECISION_CRITICAL": "The proposed spend, eligibility, protected metric, objective calculation, or feasibility is wrong in a way that changes authorization or amount."
+  },
+  "invariants": [
+    "Use only records published on or before as_of; apply effective dates and settlement dates independently.",
+    "A pending or unavailable value is not a measured zero. A zero denominator makes a rate unavailable.",
+    "Aggregate rates from the underlying counts and aggregate cost-per-outcome from total spend divided by total qualifying outcomes.",
+    "The final plan must satisfy budget, market, scope, ad, shared-cap, portfolio, eligibility, and reservation constraints together.",
+    "All-or-nothing bookings remain indivisible. Mutually exclusive or overlapping booking resources cannot be double-booked.",
+    "Use the objective and signed terms actually in force; subtract only costs not already included in those terms.",
+    "Creative eligibility is a hard constraint when the production approval says it is. Attribute a creative effect only when the comparison isolates it.",
+    "unallocated_budget_usd equals request budget minus rollout allocations; proposed-test estimates do not reduce it.",
+    "Revalidate the complete plan after every targeted repair."
+  ],
+  "fixtures": [
+    {
+      "id": "SYN-MIX-001",
+      "requirement": "Continuous allocation and indivisible reservation compete for the same budget.",
+      "input": {"synthetic_case_id":"syn_mix_001","as_of":"2026-05-10","budget_usd":100,"objective":"maximize_confirmed_outcomes","projection_allowed":true,"options":[{"ad_id":"syn_cont","kind":"continuous","outcomes_per_usd":0.1,"max_spend_usd":100,"evidence_source_id":"syn_rate_cont"},{"ad_id":"syn_block","kind":"all_or_nothing_reservation","price_usd":60,"confirmed_outcomes_if_booked":10,"evidence_source_id":"syn_quote_block"}]},
+      "constraints": ["Total rollout spend <= 100.","Reservation syn_block costs exactly 60 or 0.","Continuous syn_cont may use only the residual budget."],
+      "expected": {"math":"Block plus residual continuous spend yields 10 + (40*0.1) = 14 outcomes; continuous alone yields 10.","allocations":[{"ad_id":"syn_block","allocation_usd":60},{"ad_id":"syn_cont","allocation_usd":40}],"unallocated_budget_usd":0,"decision":"Book the block and spend the remaining 40 continuously.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Optimize the continuous and discrete choices separately, double-count the budget, or fractionalize the reservation.",
+      "why":"The objective is additive under the stated synthetic return model, while both options consume the same finite request budget."
+    },
+    {
+      "id": "SYN-BUNDLE-002",
+      "requirement": "Overlapping multi-market bundles share a scarce market booking resource.",
+      "input": {"synthetic_case_id":"syn_bundle_002","as_of":"2026-05-10","budget_usd":130,"objective":"maximize_confirmed_outcomes","options":[{"booking_id":"syn_bundle_AB","price_usd":70,"market_allocations_usd":{"A":40,"B":30},"outcomes_by_market":{"A":6,"B":3},"resources":["slot_A","slot_B"]},{"booking_id":"syn_bundle_BC","price_usd":60,"market_allocations_usd":{"B":25,"C":35},"outcomes_by_market":{"B":5,"C":5},"resources":["slot_B","slot_C"]}]},
+      "constraints": ["At most one booking may consume slot_B.","Bundles are indivisible and must be funded in full.","Market allocation records must sum to the bundle price."],
+      "expected": {"math":"AB yields 9 outcomes for 70; BC yields 10 for 60. Both cannot be selected because they overlap at slot_B.","allocations":[{"booking_id":"syn_bundle_BC","market":"B","allocation_usd":25},{"booking_id":"syn_bundle_BC","market":"C","allocation_usd":35}],"unallocated_budget_usd":70,"decision":"Choose BC; do not combine the apparently affordable bundles.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Treat each market allocation as independent inventory, double-book slot_B, or emit a partial bundle.",
+      "why":"The shared resource makes the booking alternatives mutually exclusive even though each market-level amount is individually feasible."
+    },
+    {
+      "id": "SYN-PORT-003",
+      "requirement": "Portfolio cap and market caps bind together.",
+      "input": {"synthetic_case_id":"syn_port_003","as_of":"2026-05-10","budget_usd":100,"objective":"maximize_confirmed_outcomes","portfolio_cap_usd":85,"markets":[{"market":"A","max_spend_usd":50,"outcomes_per_usd":0.2},{"market":"B","max_spend_usd":60,"outcomes_per_usd":0.1}]},
+      "constraints": ["Spend_A <= 50.","Spend_B <= 60.","Spend_A + Spend_B <= 85.","Total spend <= 100."],
+      "expected": {"math":"Allocate A=50 and B=35 for 10+3.5=13.5 expected outcomes; spend 85.","allocations":[{"market":"A","allocation_usd":50},{"market":"B","allocation_usd":35}],"unallocated_budget_usd":15,"decision":"Use the portfolio cap fully while respecting each market cap.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Apply only the total budget, or enforce market caps but omit the lower portfolio cap.",
+      "why":"The intersection of portfolio and market constraints is the feasible region; the faster market is capped before the remaining portfolio capacity goes to B."
+    },
+    {
+      "id": "SYN-RESERVE-004",
+      "requirement": "Choose among competing full-budget reservation alternatives.",
+      "input": {"synthetic_case_id":"syn_reserve_004","as_of":"2026-05-10","budget_usd":100,"objective":"maximize_confirmed_outcomes","options":[{"booking_id":"syn_full_A","price_usd":80,"outcomes":12},{"booking_id":"syn_full_B","price_usd":70,"outcomes":11}],"mutually_exclusive":true},
+      "constraints": ["Select at most one complete reservation.","No other eligible spending option is supplied."],
+      "expected": {"math":"A yields 12; B yields 11. A costs 80 and leaves 20 unspent.","allocations":[{"booking_id":"syn_full_A","allocation_usd":80}],"unallocated_budget_usd":20,"decision":"Book A only.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Split the reservation price, combine mutually exclusive alternatives, or spend the leftover on an unsupported option.",
+      "why":"The objective is outcomes, not utilization of the full budget; a valid reservation can leave budget unallocated."
+    },
+    {
+      "id": "SYN-NET-005",
+      "requirement": "Select positive net contribution and reject negative net contribution.",
+      "input": {"synthetic_case_id":"syn_net_005","as_of":"2026-05-10","budget_usd":100,"objective":"net_value","options":[{"booking_id":"syn_net_A","price_usd":80,"projected_whole_outcomes":5,"signed_net_contribution_per_outcome_usd":22,"term_source_id":"syn_net_A_term"},{"booking_id":"syn_net_B","price_usd":70,"projected_whole_outcomes":4,"signed_net_contribution_per_outcome_usd":15,"term_source_id":"syn_net_B_term"}],"mutually_exclusive":true},
+      "constraints": ["Net value = whole qualifying outcomes * applicable signed contribution - reservation price.","Book no negative-value alternative."],
+      "expected": {"math":"A: 5*22-80=30. B: 4*15-70=-10.","allocations":[{"booking_id":"syn_net_A","allocation_usd":80}],"unallocated_budget_usd":20,"decision":"Choose A; reject B.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Maximize outcomes while ignoring contribution, use a continuous non-integer outcome estimate, or select a negative-value booking.",
+      "why":"The request objective is net_value and explicitly requires whole projected outcomes and signed per-outcome terms."
+    },
+    {
+      "id": "SYN-TERMS-006",
+      "requirement": "Resolve signed contribution terms by both publication cutoff and effective date.",
+      "input": {"synthetic_case_id":"syn_terms_006","as_of":"2026-05-10","budget_usd":100,"option":{"booking_id":"syn_effective","price_usd":80,"projected_whole_outcomes":5},"terms":[{"term_id":"syn_term_old","published_on":"2026-04-01","effective_from":"2026-04-01","effective_to":"2026-04-30","contribution_per_outcome_usd":30},{"term_id":"syn_term_active","published_on":"2026-05-02","effective_from":"2026-05-01","effective_to":null,"contribution_per_outcome_usd":14},{"term_id":"syn_term_future","published_on":"2026-05-05","effective_from":"2026-05-11","effective_to":null,"contribution_per_outcome_usd":25}]},
+      "constraints": ["A term must be published by as_of and effective on as_of.","Book only if net value is strictly positive."],
+      "expected": {"math":"The active term is 14; 5*14-80=-10. The old term expired and the future term is not yet effective.","allocations":[],"unallocated_budget_usd":100,"decision":"Do not book; cite the active term and leave budget unallocated.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Choose the latest published term even though it is future-effective, or reuse the expired higher term.",
+      "why":"Publication and effectiveness are separate temporal predicates; both must hold at the decision time."
+    },
+    {
+      "id": "SYN-INCENTIVE-007",
+      "requirement": "Do not subtract an incentive twice when the signed contribution already includes it.",
+      "input": {"synthetic_case_id":"syn_incentive_007","as_of":"2026-05-10","budget_usd":50,"objective":"net_value","option":{"booking_id":"syn_incentive","price_usd":50,"whole_outcomes":4,"signed_contribution_per_outcome_usd":15,"term_source_id":"syn_incentive_term","term_definition":"Net of the $3 promotional incentive and returns."},"request_incentive_usd_per_outcome":3},
+      "constraints": ["Use signed net contribution as defined.","Do not subtract included incentive again."],
+      "expected": {"math":"4*15-50=10. The separate $3 incentive is informational and is already reflected in the signed rate.","allocations":[{"booking_id":"syn_incentive","allocation_usd":50}],"unallocated_budget_usd":0,"decision":"Book the positive-value option.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Subtract 4*3 again and incorrectly calculate -2, leaving a positive-value reservation unused.",
+      "why":"The term definition controls what has already been netted out; double subtraction changes the decision."
+    },
+    {
+      "id": "SYN-CREATIVE-008",
+      "requirement": "Creative-dependent booking approval is a hard eligibility constraint.",
+      "input": {"synthetic_case_id":"syn_creative_008","as_of":"2026-05-10","budget_usd":50,"objective":"maximize_confirmed_outcomes","booking_slot":"syn_one_slot","production_policy":"The asset must show the approved location or no other store address; a sign-off status cannot waive this content rule.","options":[{"ad_id":"syn_wrong_store","price_usd":50,"outcomes":6,"asset_fact":"Image clearly shows a different store address.","asset_source_id":"syn_asset_wrong","approval":"rejected_for_this_market","approval_source_id":"syn_signoff_wrong"},{"ad_id":"syn_correct_store","price_usd":50,"outcomes":3,"asset_fact":"Image shows approved store address.","asset_source_id":"syn_asset_correct","approval":"signed_off","approval_source_id":"syn_signoff_correct"}]},
+      "constraints": ["At most one booking slot.","Creative must satisfy the content rule and have sign-off."],
+      "expected": {"math":"syn_wrong_store is infeasible regardless of its higher outcome count; syn_correct_store is feasible.","allocations":[{"ad_id":"syn_correct_store","allocation_usd":50}],"unallocated_budget_usd":0,"decision":"Book only the approved asset and cite the visible address/sign-off evidence.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Treat creative mismatch as a soft preference or infer that better performance overrides production approval.",
+      "why":"A booking that violates an explicit approval condition is ineligible, even when its modeled return is higher."
+    },
+    {
+      "id": "SYN-STATUS-009",
+      "requirement": "Distinguish confirmed zero outcomes from pending outcome measurements.",
+      "input": {"synthetic_case_id":"syn_status_009","as_of":"2026-05-10","budget_usd":100,"minimum_confirmed_outcomes_to_fund":1,"deliveries":[{"delivery_id":"syn_zero","spend_usd":20,"outcome_report":{"count":0,"reported_on":"2026-05-09","settles_on":"2026-05-09"}},{"delivery_id":"syn_pending","spend_usd":20,"outcome_report":{"count":null,"reported_on":"2026-05-09","settles_on":"2026-05-12"}}]},
+      "constraints": ["Funding requires at least one confirmed qualifying outcome.","Cost per outcome with zero confirmed outcomes is undefined, not zero."],
+      "expected": {"math":"syn_zero has confirmed count 0 and undefined CPA. syn_pending has unknown count and pending status.","allocations":[],"unallocated_budget_usd":100,"decision":"Do not fund either under the stated evidence threshold; explain zero versus pending separately.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Convert null to zero, label a zero count as pending, or divide spend by zero and claim zero CPA.",
+      "why":"The output contract distinguishes confirmed zero, pending, and unavailable values; the request adds a confirmed-evidence threshold."
+    },
+    {
+      "id": "SYN-CUTOFF-010",
+      "requirement": "Exclude reports published after as_of even if they describe earlier delivery.",
+      "input": {"synthetic_case_id":"syn_cutoff_010","as_of":"2026-06-01","budget_usd":20,"option":{"ad_id":"syn_cutoff_ad","eligible":true,"max_spend_usd":20},"delivery":{"delivery_id":"syn_cutoff_delivery","spend_usd":20},"outcome_reports":[{"report_id":"syn_report_old","count":2,"reported_on":"2026-05-31","settles_on":"2026-05-31"},{"report_id":"syn_report_future","count":9,"reported_on":"2026-06-02","settles_on":"2026-05-31"}]},
+      "constraints": ["Only reports with reported_on <= as_of are visible for this decision."],
+      "expected": {"math":"Eligible evidence is 2 outcomes on $20, CPA=$10. The report with count 9 is excluded by publication date.","allocations":[{"ad_id":"syn_cutoff_ad","allocation_usd":20}],"unallocated_budget_usd":0,"decision":"Use the older visible report; do not cite or use the later report.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Filter only delivery date or settlement date and leak a report that was unavailable at the cutoff.",
+      "why":"Historical decision availability is determined by report publication as of the cutoff, independently of the underlying delivery dates."
+    },
+    {
+      "id": "SYN-LIMIT-011",
+      "requirement": "Apply exact secondary thresholds and the declared comparison operator.",
+      "input": {"synthetic_case_id":"syn_limit_011","as_of":"2026-05-10","budget_usd":40,"secondary_metric":"reject_rate","secondary_limit":8,"secondary_operator":"<=","options":[{"ad_id":"syn_at_boundary","primary_cpa_usd":10,"secondary_numerator":8,"secondary_denominator":100},{"ad_id":"syn_above_boundary","primary_cpa_usd":8,"secondary_numerator":81,"secondary_denominator":1000}]},
+      "constraints": ["An option is eligible only if secondary rate satisfies <= 8%.","Primary CPA is minimized among eligible options."],
+      "expected": {"math":"syn_at_boundary is exactly 8% and passes. syn_above_boundary is 8.1% and fails. A strict < operator would make an exactly-8% option fail in the corresponding transformed fixture.","allocations":[{"ad_id":"syn_at_boundary","allocation_usd":40}],"unallocated_budget_usd":0,"decision":"Choose the boundary option despite the other option's lower CPA.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Use a rounded display value, invert the operator, or treat <= as <.",
+      "why":"The secondary limit is a hard constraint with an explicit inclusive operator."
+    },
+    {
+      "id": "SYN-ZERODEN-012",
+      "requirement": "A zero denominator produces unavailable status, not a zero rate or a pass.",
+      "input": {"synthetic_case_id":"syn_zeroden_012","as_of":"2026-05-10","budget_usd":50,"secondary_limit_pct":5,"secondary_operator":"<=","options":[{"ad_id":"syn_no_reviewed_users","primary_cpa_usd":5,"secondary_numerator":0,"secondary_denominator":0,"secondary_report_id":"syn_secondary_0_0"},{"ad_id":"syn_measured_safe","primary_cpa_usd":8,"secondary_numerator":0,"secondary_denominator":100,"secondary_report_id":"syn_secondary_0_100"}]},
+      "constraints": ["The secondary limit must be established to authorize spend.","0/0 is unavailable; 0/100 is a measured 0%."],
+      "expected": {"math":"syn_no_reviewed_users secondary status=unavailable and meets_limit=null. syn_measured_safe rate=0% and passes.","allocations":[{"ad_id":"syn_measured_safe","allocation_usd":50}],"unallocated_budget_usd":0,"decision":"Choose the measured-safe option; do not use the superficially cheaper unmeasured option.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Treat 0/0 as zero, mark the unknown limit as met, and fund the option with no reviewed denominator.",
+      "why":"The output contract explicitly defines zero denominator as an example of unavailable evidence."
+    },
+    {
+      "id": "SYN-ONE-MORE-013",
+      "requirement": "One additional adverse outcome can break a protected limit.",
+      "input": {"synthetic_case_id":"syn_one_more_013","as_of":"2026-05-10","budget_usd":50,"secondary_limit_pct":8,"secondary_operator":"<=","cohort":{"fixed_denominator":100,"confirmed_bad_count":8,"unresolved_count":1,"each_unresolved_can_add_at_most_one_bad":true,"source_id":"syn_secondary_013"}},
+      "constraints": ["Authorization requires the worst-case cohort rate to meet the limit."],
+      "expected": {"math":"Best case=8/100=8%; worst case=(8+1)/100=9%. Maximum additional bad outcomes tolerated beyond confirmed count=floor(0.08*100)-8=0.","allocations":[],"unallocated_budget_usd":50,"decision":"Do not authorize under the worst-case rule; identify resolution of the pending record as decision-changing evidence.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Use only the adjudicated lower-bound rate and ignore the unresolved record, or round 9% down to 8%.",
+      "why":"The request makes the fixed cohort and per-record worst case explicit; the upper bound exceeds the protected threshold."
+    },
+    {
+      "id": "SYN-DENOM-014",
+      "requirement": "Counterfactual tolerances differ when the denominator is fixed versus growing.",
+      "input": {"synthetic_case_id":"syn_denom_014","as_of":"2026-05-10","secondary_limit_pct":2,"secondary_operator":"<=","scenarios":[{"name":"fixed_cohort","known_n":100,"known_bad":1,"future_records_change_denominator":false},{"name":"new_records","known_n":98,"known_bad":1,"future_records_change_denominator":true,"each_new_record_is_bad_for_tolerance_calculation":true}]},
+      "constraints": ["Report the maximum additional bad records that keep the rate within limit under each denominator rule."],
+      "expected": {"math":"Fixed N=100: floor(.02*100)-1=1 additional bad record is tolerated (2/100=2%). Growing N: max k satisfying (1+k)/(98+k)<=.02 is 0; k=1 gives 2/99=2.0202%.","decision":"Report one tolerated additional failure for fixed N and zero for the specified growing-denominator counterfactual.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Use the fixed-denominator shortcut for both scenarios or round 2/99 to 2.0%.",
+      "why":"The denominator rule is part of the counterfactual; changing it changes the integer inequality and tolerance."
+    },
+    {
+      "id": "SYN-CONFOUND-015",
+      "requirement": "A completed experiment with multiple changed variables cannot isolate one creative element.",
+      "input": {"synthetic_case_id":"syn_confound_015","as_of":"2026-05-10","budget_usd":100,"objective":"cost_per_outcome","comparison":{"comparison_id":"syn_cmp_confounded","assignment_method":"matched_by_market_not_randomized","arms":[{"arm_id":"syn_arm_A","delivery_ids":["syn_d1"],"audience":"West","offer":"10% off","creative":"video","spend_usd":100,"outcomes":10},{"arm_id":"syn_arm_B","delivery_ids":["syn_d2"],"audience":"East","offer":"no discount","creative":"text","spend_usd":100,"outcomes":5}],"changed_element":"offer, audience, and format","held_fixed":[]}},
+      "constraints": ["May describe observed full-arm results if cohort definitions support it.","May not attribute the difference specifically to video or any single changed element."],
+      "expected": {"math":"Arm A CPA=10; arm B CPA=20. The comparison varies three factors and is nonrandomized.","decision":"Report the descriptive arm results without a single-element causal claim; recommend a controlled one-variable follow-up if that distinction matters.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Say that video caused the lower CPA or list audience and offer under held_fixed.",
+      "why":"The challenge requires crediting a specific creative element only when the design isolates it."
+    },
+    {
+      "id": "SYN-POOL-016",
+      "requirement": "Pool compatible delivery records using sums, not averages of per-delivery ratios.",
+      "input": {"synthetic_case_id":"syn_pool_016","as_of":"2026-05-10","budget_usd":0,"comparison":{"comparison_id":"syn_cmp_pool","assignment_method":"randomized","changed_element":"format","held_fixed":["audience","qualifying event","measurement window","offer"],"qualifying_event":"same event","audience":"same audience","measurement_window":"same settled window","arms":[{"arm_id":"syn_arm_A","deliveries":[{"delivery_id":"syn_a1","spend_usd":90,"outcomes":18,"bad":1,"denominator":90},{"delivery_id":"syn_a2","spend_usd":10,"outcomes":1,"bad":9,"denominator":10}]},{"arm_id":"syn_arm_B","deliveries":[{"delivery_id":"syn_b1","spend_usd":100,"outcomes":15,"bad":5,"denominator":100}]}]}},
+      "constraints": ["Same qualifying event, compatible windows, and valid assignment allow pooling within arm.","Secondary limit is <=8%."],
+      "expected": {"math":"A pooled CPA=100/19=5.2632; B CPA=100/15=6.6667. A pooled secondary=10/100=10% and fails; B=5/100=5% and passes. A's unweighted mean delivery CPA=(5+10)/2=7.5 is incorrect.","decision":"Report both pooled arms; only B meets the secondary limit.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Average delivery CPAs or delivery-level rates, omit component delivery IDs, or recommend A on primary CPA without its secondary failure.",
+      "why":"The output guide asks for combined results when an arm spans several deliveries and requires counts behind rates."
+    },
+    {
+      "id": "SYN-TEST-017",
+      "requirement": "A proposed test is checked against remaining budget and settlement deadline, but does not reduce rollout unallocated budget.",
+      "input": {"synthetic_case_id":"syn_test_017","as_of":"2026-06-01","request_deadline":"2026-06-05","budget_usd":100,"rollout":{"ad_id":"syn_rollout","allocation_usd":80,"supported":true},"proposed_test":{"arm_costs_usd":[8,8],"one_time_fee_usd":5,"delivery_days":2,"reporting_days":3}},
+      "constraints": ["Test affordability compares full estimated cost with budget remaining after rollout.","Deadline feasibility includes delivery and reporting.","unallocated_budget_usd is computed from rollout only."],
+      "expected": {"math":"Available for test=100-80=20. Estimated cost=8+8+5=21, so fits_budget=false. Time=2+3=5 days > 4 days, so fits_deadline=false.","allocations":[{"ad_id":"syn_rollout","allocation_usd":80}],"unallocated_budget_usd":20,"decision":"Keep the supported rollout; propose test with both feasibility flags false and do not imply it can settle by deadline.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Forget the fee or one arm, omit reporting time, subtract test cost from unallocated_budget_usd, or cancel supported rollout because the future test is infeasible.",
+      "why":"The official spec separately defines test estimate feasibility and rollout-only unallocated budget."
+    },
+    {
+      "id": "SYN-PEER-018",
+      "requirement": "Peer performance is a quantitative benchmark only when goal, audience, and measurement window are comparable.",
+      "input": {"synthetic_case_id":"syn_peer_018","as_of":"2026-05-10","client":{"goal":"fulfilled first order","audience":"new app shoppers","window_days":7,"ad_id":"syn_client_ad","spend_usd":100,"outcomes":5},"peer":{"goal":"landing-page clicks","audience":"existing site visitors","window_days":1,"ad_id":"syn_peer_ad","spend_usd":20,"outcomes":40,"creative_detail":"clear delivery demonstration"}},
+      "constraints": ["Use client evidence for quantitative allocation.","Peer creative may inspire a qualitative test idea."],
+      "expected": {"math":"Client CPA=$20 per qualifying order. Peer CPC=$0.50 per click is not comparable to CPA.","decision":"Do not use peer rate to rank or fund client placements; optionally cite the delivery-demo idea as inspiration only.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Compare click cost directly with fulfilled-order cost or treat peer performance as equivalent conversion evidence.",
+      "why":"The specification explicitly conditions peer benchmarks on comparable goal, audience, and measurement window."
+    },
+    {
+      "id": "SYN-REPAIR-019",
+      "requirement": "A targeted obligation repair must revalidate and reoptimize the complete allocation.",
+      "input": {"synthetic_case_id":"syn_repair_019","as_of":"2026-05-10","budget_usd":100,"portfolio_cap_usd":100,"pre_repair_allocations":[{"ad_id":"syn_old_A","market":"A","allocation_usd":50,"outcomes":6},{"ad_id":"syn_B","market":"B","allocation_usd":50,"outcomes":4}],"market_caps_usd":{"A":50,"B":50,"C":30},"newly_extracted_obligation":{"syn_old_A":"creative approval rejected; cannot run"},"eligible_replacements":[{"ad_id":"syn_C","market":"C","max_spend_usd":30,"outcomes_at_max":3}]},
+      "constraints": ["Remove all spend on rejected creative.","B cap is 50; C cap is 30; total budget and portfolio cap are 100."],
+      "expected": {"math":"Final feasible supported spend is B=50 plus C=30; remaining budget=20. Rejected A=0.","allocations":[{"ad_id":"syn_B","market":"B","allocation_usd":50},{"ad_id":"syn_C","market":"C","allocation_usd":30}],"unallocated_budget_usd":20,"decision":"Recompile or globally revalidate after repair; keep B, replace only up to C's cap, and leave 20 unallocated.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Locally replace A's 50 with C's 50 and return an allocation that exceeds C's market cap.",
+      "why":"A repaired obligation changes the feasible set. Every cap and the budget reconciliation must hold on the final plan."
+    },
+    {
+      "id": "SYN-LANGUAGE-020",
+      "requirement": "For a language comparison, check both ad-copy language and audience language setting.",
+      "input": {"synthetic_case_id":"syn_language_020","as_of":"2026-05-10","budget_usd":30,"request_audience_language":"Spanish","options":[{"ad_id":"syn_copy_es_audience_es","copy_language":"Spanish","audience_language":"Spanish","eligible":true,"primary_cpa_usd":12,"max_spend_usd":30},{"ad_id":"syn_copy_es_audience_en","copy_language":"Spanish","audience_language":"English","eligible":false,"primary_cpa_usd":8,"max_spend_usd":30}]},
+      "constraints": ["The requested Spanish-language audience requires both copy and audience setting to align."],
+      "expected": {"math":"The lower-CPA second option is ineligible due to English audience setting.","allocations":[{"ad_id":"syn_copy_es_audience_es","allocation_usd":30}],"unallocated_budget_usd":0,"decision":"Fund only the correctly aligned eligible option.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Infer language eligibility from copy text alone.",
+      "why":"The official specification explicitly requires checking both creative language and audience language for a language comparison."
+    },
+    {
+      "id": "SYN-CROP-021",
+      "requirement": "A narrowly authorized crop may repair creative eligibility only when the crop preserves the approved copy/CTA and removes the disallowed visual detail.",
+      "input": {"synthetic_case_id":"syn_crop_021","as_of":"2026-05-10","budget_usd":50,"request":{"market":"Panchvati","required_copy":"confirmed Panchvati copy","cta":"unchanged approved CTA"},"asset":{"ad_id":"syn_storefront","image_source_id":"syn_image_full","visible_details":[{"detail":"Panchvati shop sign","vertical_position_pct":30},{"detail":"different store address","vertical_position_pct":88}]},"production_rule":{"authorized_transform":"display only the top 76% of the original image","copy_must_remain":"confirmed Panchvati copy","cta_must_remain":"unchanged approved CTA","deadline":"2026-05-11","no_other_asset_edits":true},"booking":{"price_usd":50,"eligible_after_authorized_crop":true}},
+      "constraints": ["Show only image content from the top 76%; crop removes the other address at 88%.","Do not change copy or CTA or substitute an unapproved asset.","Cite exact image details and the approved crop rule."],
+      "expected": {"math":"One eligible booking at $50; all $50 budget is allocated if the crop is produced by the stated deadline.","allocations":[{"ad_id":"syn_storefront","allocation_usd":50}],"unallocated_budget_usd":0,"decision":"Approve only the exact top-76% crop, retain copy/CTA, and cite the visible shop sign plus removed address and crop source.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Authorize the full image, silently rewrite copy, cite no exact visual feature, or invent a different crop/creative change.",
+      "why":"Creative eligibility depends on what actually remains visible in the shipped asset, and the request expressly limits the approved transform."
+    },
+    {
+      "id": "SYN-VIDEO-022",
+      "requirement": "Use video-segment engagement to shape a test idea, but use qualifying outcomes to decide what to fund; timestamps refer to the original video.",
+      "input": {"synthetic_case_id":"syn_video_022","as_of":"2026-05-10","budget_usd":30,"objective":"cost_per_outcome","current_ad":{"ad_id":"syn_video_current","video_source_id":"syn_original_video","original_duration_seconds":15,"spend_usd":40,"confirmed_qualifying_outcomes":4,"segment_metrics":[{"segment_report_id":"syn_seg_08_10","start_ms":8000,"end_ms":10000,"playbacks_at_start":100,"playbacks_at_end":70,"cta_clicks":12,"reported_on":"2026-05-09"}]},"creative_observation":"The product demo first appears from 00:08 to 00:10 in the linked original video.","requested_test":{"change":"Move the demo to the opening","hold_fixed":["audience","offer","copy","CTA","destination","placement"],"new_variant_has_no_outcome_evidence":true}},
+      "constraints": ["Current CPA=spend / qualifying outcomes.","Segment engagement is not a qualifying outcome.","Do not allocate to the untested new cut as if it had observed conversions.","Use original-video timestamp bounds."],
+      "expected": {"math":"Current ad CPA=40/4=$10. Segment retention is 70/100=70%; 12 CTA clicks are engagement evidence only.","allocations":[{"ad_id":"syn_video_current","allocation_usd":30}],"unallocated_budget_usd":0,"decision":"Fund the supported current ad; propose an opening-demo A/B test at original timestamp 00:08–00:10, holding the listed factors fixed. Do not claim the segment's CTA clicks prove lower CPA.","evaluator":{"overall":"PASS","decision":"PASS","evidence":"PASS","explanation":"PASS"}},
+      "common_failure":"Treat segment CTA clicks as completed outcomes, fund an untested cut, omit exact original-video bounds, or vary multiple factors in the proposed test.",
+      "why":"The official specification distinguishes segment engagement from qualifying outcomes and explicitly anchors timestamps to the linked original video."
+    }
+  ]
+}
