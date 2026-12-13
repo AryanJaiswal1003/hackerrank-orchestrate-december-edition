@@ -761,3 +761,35 @@ Repo Root: D:\Moved_from_C\Desktop\Orchestrate
 Branch: main
 Worktree: main; separate publication repository at github-publication/
 Parent Agent: none
+
+## [2026-12-14T03:20:57+05:30] SESSION START
+
+tool=Codex API
+model=gpt-6.1-terra
+Repo Root: D:\Moved_from_C\Desktop\Orchestrate
+Branch: main
+Worktree: main; separate publication repository at github-publication/
+Parent Agent: none
+
+## [2026-12-14T03:20:57+05:30] Organize project navigation and GitHub publication
+
+User Prompt:
+Organize every project file and code block in the Orchestrate folder, and push the project to GitHub with nothing left uncommitted.
+
+Agent Response Summary:
+Audited the two checkouts, preserved the existing runtime and submission paths, and added a module-by-module project map and operating guide outside the source-fingerprinted code tree. Updated the GitHub README to link to the guide. The original parent checkout remains a separate repository with pre-existing uncommitted work and the official challenge remote; the user's private publication checkout is the GitHub publishing target.
+
+Actions:
+- Read project requirements, submission instructions, and orchestration and submission-integrity skills; preserved the dataset, snapshots, configuration, and gpt-4o-mini.
+- Ran project tests: 90 passed, 17 warnings. Ran independent verification: 49 passed.
+- Rechecked v5c provenance: current aggregate source fingerprint differs from the recorded run, while prompt and configuration fingerprints match. The cause was not isolated; v5c should not be resumed from the current tree without resolving the mismatch.
+- Added docs/PROJECT_MAP.md and updated the publication README with links and an expanded directory map. Kept generated artifacts, production modules, and the historical source code in their established locations.
+- Included the existing credential-screening helper in the publication checkout. No credentials, environment file, or cache was committed.
+
+Context:
+tool=Codex API
+model=gpt-6.1-terra
+Repo Root: D:\Moved_from_C\Desktop\Orchestrate
+Branch: main
+Worktree: main; separate publication repository at github-publication/
+Parent Agent: none

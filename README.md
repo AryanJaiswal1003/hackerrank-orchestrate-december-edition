@@ -41,6 +41,8 @@ Text and vision calls are configured for **OpenAI `gpt-4o-mini`** by default. Th
 
 ## Project layout
 
+For a module-by-module navigation guide, execution commands, and the history of the preserved runs, see [Project map and operating guide](docs/PROJECT_MAP.md). The existing runtime and submission paths are preserved.
+
 ```text
 code/
   agent/          orchestration, request interpretation and media analysis
@@ -55,6 +57,11 @@ code/
   scripts/        diagnostics and release utilities
   tests/          project regression tests
 independent_verification/  independent synthetic and adversarial checks
+independent_audit/         audit reports, calibration and risk register
+dataset/                   challenge inputs, media and output contract
+code/traces/               development and scored run checkpoints
+release_snapshots/         preserved historical release snapshot
+docs/                      project map and original challenge documentation
 ```
 
 ## Setup and execution
