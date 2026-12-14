@@ -121,3 +121,5 @@ The selected local archive passed 14/14 structural submission-preflight checks. 
 ## Data and responsible use
 
 This private repository contains challenge data and generated case-level outputs. Use and share the official inputs in accordance with the challenge's terms, and review the repository's contents before changing its visibility. Marketing allocation recommendations are experimental and require human review before real spending. No API key is intentionally included; configure your own credentials locally.
+
+The `.gitignore` rules exclude local credentials, caches, new generated outputs, runtime traces, and staging files. Some historical outputs, traces, and transcripts were intentionally committed earlier and remain tracked: ignore rules do not remove files already in Git or erase repository history. Review tracked files before pushing subsequent changes.

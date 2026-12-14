@@ -1,16 +1,40 @@
+# Local credentials and private configuration
 .env
 .env.*
 !.env.example
-.venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.hypothesis/
-.cache/
-.cache/
 *.pem
 *.key
 *.p12
 *.pfx
 auth.json
 credentials.json
+
+# Python environments, caches, coverage and editor state
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+.DS_Store
+Thumbs.db
+
+# Generated challenge outputs, private traces and staging areas
+# Files already tracked remain tracked until explicitly removed from Git.
+/log.txt
+/output*.csv
+/code*.zip
+/chat_transcript*.zip
+/agent-trace.zip
+/agent-trace/
+/code/traces/
+/development_history/
+/release_snapshots/
+/submission-stage-*/
+
+# Separate checkout, if present inside another checkout
+/github-publication/
